@@ -1,23 +1,17 @@
 {
-  "id": "chat.bsky.group.getGroupPublicInfo",
+  "id": "tools.ozone.inbox.getPushPreference",
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "InvalidCode"
-        }
-      ],
       "output": {
         "schema": {
           "type": "object",
           "required": [
-            "group"
+            "enabled"
           ],
           "properties": {
-            "group": {
-              "ref": "chat.bsky.group.defs#groupPublicView",
-              "type": "ref"
+            "enabled": {
+              "type": "boolean"
             }
           }
         },
@@ -26,15 +20,24 @@
       "parameters": {
         "type": "params",
         "required": [
-          "code"
+          "recipientDid",
+          "category"
         ],
         "properties": {
-          "code": {
+          "category": {
+            "enum": [
+              "reports",
+              "account",
+              "labels"
+            ],
             "type": "string"
+          },
+          "recipientDid": {
+            "type": "string",
+            "format": "did"
           }
         }
-      },
-      "description": "[NOTE: This is under active development and should be considered unstable while this note is here]. Get public information about a group from an join link."
+      }
     }
   },
   "$type": "com.atproto.lexicon.schema",

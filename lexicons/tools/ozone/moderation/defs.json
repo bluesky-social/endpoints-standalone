@@ -112,6 +112,22 @@
         }
       }
     },
+    "convoView": {
+      "type": "object",
+      "required": [
+        "did",
+        "convoId"
+      ],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "convoId": {
+          "type": "string"
+        }
+      }
+    },
     "moderation": {
       "type": "object",
       "properties": {
@@ -197,6 +213,10 @@
         "comment": {
           "type": "string",
           "description": "Additional comment about added/removed tags."
+        },
+        "durationInHours": {
+          "type": "integer",
+          "description": "Indicates how long the tags being added should remain before automatically being removed. Only applies to tags being added."
         }
       },
       "description": "Add/Remove a tag on a subject"
@@ -295,32 +315,6 @@
       },
       "description": "Logs account status related events on a repo subject. Normally captured by automod from the firehose and emitted to ozone for historical tracking."
     },
-    "accountStats": {
-      "type": "object",
-      "properties": {
-        "appealCount": {
-          "type": "integer",
-          "description": "Total number of appeals against a moderation action on the account"
-        },
-        "reportCount": {
-          "type": "integer",
-          "description": "Total number of reports on the account"
-        },
-        "suspendCount": {
-          "type": "integer",
-          "description": "Number of times the account was suspended"
-        },
-        "escalateCount": {
-          "type": "integer",
-          "description": "Number of times the account was escalated"
-        },
-        "takedownCount": {
-          "type": "integer",
-          "description": "Number of times the account was taken down"
-        }
-      },
-      "description": "Statistics about a particular account subject"
-    },
     "imageDetails": {
       "type": "object",
       "required": [
@@ -404,7 +398,8 @@
           "refs": [
             "com.atproto.admin.defs#repoRef",
             "com.atproto.repo.strongRef",
-            "chat.bsky.convo.defs#messageRef"
+            "chat.bsky.convo.defs#messageRef",
+            "chat.bsky.convo.defs#convoRef"
           ],
           "type": "union"
         },
@@ -429,44 +424,6 @@
           }
         }
       }
-    },
-    "recordsStats": {
-      "type": "object",
-      "properties": {
-        "pendingCount": {
-          "type": "integer",
-          "description": "Number of item currently in \"reviewOpen\" or \"reviewEscalated\" state"
-        },
-        "subjectCount": {
-          "type": "integer",
-          "description": "Total number of item in the set"
-        },
-        "totalReports": {
-          "type": "integer",
-          "description": "Cumulative sum of the number of reports on the items in the set"
-        },
-        "appealedCount": {
-          "type": "integer",
-          "description": "Number of items that were appealed at least once"
-        },
-        "reportedCount": {
-          "type": "integer",
-          "description": "Number of items that were reported at least once"
-        },
-        "escalatedCount": {
-          "type": "integer",
-          "description": "Number of items that were escalated at least once"
-        },
-        "processedCount": {
-          "type": "integer",
-          "description": "Number of item currently in \"reviewNone\" or \"reviewClosed\" state"
-        },
-        "takendownCount": {
-          "type": "integer",
-          "description": "Number of item currently taken down"
-        }
-      },
-      "description": "Statistics about a set of record subject items"
     },
     "reviewClosed": {
       "type": "token",
@@ -756,9 +713,24 @@
           "ref": "com.atproto.moderation.defs#reasonType",
           "type": "ref"
         },
+        "appealLabel": {
+          "type": "string"
+        },
+        "appealActionId": {
+          "type": "integer"
+        },
         "isReporterMuted": {
           "type": "boolean",
           "description": "Set to true if the reporter was muted from reporting at the time of the event. These reports won't impact the reviewState of the subject."
+        },
+        "appealActionType": {
+          "type": "string",
+          "description": "Action reference type recorded when this appeal was submitted."
+        },
+        "appealSubmittedBy": {
+          "type": "string",
+          "format": "did",
+          "description": "Moderator who submitted this appeal on behalf of the affected account. Returned by moderator event APIs."
         }
       },
       "description": "Report a subject"
@@ -1086,7 +1058,8 @@
           "refs": [
             "com.atproto.admin.defs#repoRef",
             "com.atproto.repo.strongRef",
-            "chat.bsky.convo.defs#messageRef"
+            "chat.bsky.convo.defs#messageRef",
+            "chat.bsky.convo.defs#convoRef"
           ],
           "type": "union"
         },
@@ -1114,16 +1087,6 @@
         "reviewState": {
           "ref": "#subjectReviewState",
           "type": "ref"
-        },
-        "accountStats": {
-          "ref": "#accountStats",
-          "type": "ref",
-          "description": "Statistics related to the account subject"
-        },
-        "recordsStats": {
-          "ref": "#recordsStats",
-          "type": "ref",
-          "description": "Statistics related to the record subjects authored by the subject's account"
         },
         "suspendUntil": {
           "type": "string",
@@ -1245,7 +1208,8 @@
             "#repoView",
             "#repoViewNotFound",
             "#recordView",
-            "#recordViewNotFound"
+            "#recordViewNotFound",
+            "#convoView"
           ],
           "type": "union"
         },
@@ -1501,6 +1465,11 @@
         "severityLevel": {
           "type": "string",
           "description": "Severity level of the violation. Usually set from the last policy infraction's severity."
+        },
+        "strikeExpiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the strike should expire. If not provided, the strike never expires."
         }
       },
       "description": "Revert take down action on a subject"

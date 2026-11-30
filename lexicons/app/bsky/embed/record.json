@@ -66,6 +66,7 @@
             "refs": [
               "app.bsky.embed.images#view",
               "app.bsky.embed.video#view",
+              "app.bsky.embed.gallery#view",
               "app.bsky.embed.external#view",
               "app.bsky.embed.record#view",
               "app.bsky.embed.recordWithMedia#view"
@@ -79,6 +80,11 @@
             "ref": "com.atproto.label.defs#label",
             "type": "ref"
           }
+        },
+        "editedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "Present if the record has been edited. Timestamp when the current version of the record was indexed. indexedAt is unchanged by edits."
         },
         "indexedAt": {
           "type": "string",
@@ -95,6 +101,14 @@
         },
         "repostCount": {
           "type": "integer"
+        },
+        "opThreadPostCount": {
+          "type": "integer",
+          "description": "The total number of posts in the contiguous OP thread that this post belongs to. Only present when this post is part of the OP thread."
+        },
+        "opThreadPostIndex": {
+          "type": "integer",
+          "description": "The 1-indexed position of this post within the contiguous OP thread. Only present when this post is part of the OP thread."
         }
       }
     },
