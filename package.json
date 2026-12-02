@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "description": "Standalone HTTP/XRPC endpoint reference for Bluesky lexicons (generated from on-network schemas via @atproto/lex, rendered as OpenAPI).",
   "scripts": {
     "seed": "tsx scripts/seed-allowlist.ts",
