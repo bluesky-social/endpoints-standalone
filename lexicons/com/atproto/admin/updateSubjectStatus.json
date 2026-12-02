@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "subject"
-          ],
+          "required": ["subject"],
           "properties": {
             "subject": {
               "refs": [
@@ -33,9 +31,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "subject"
-          ],
+          "required": ["subject"],
           "properties": {
             "subject": {
               "refs": [

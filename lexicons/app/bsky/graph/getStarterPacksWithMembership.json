@@ -6,19 +6,12 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "starterPacksWithMembership"
-          ],
+          "required": ["starterPacksWithMembership"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "starterPacksWithMembership": {
               "type": "array",
-              "items": {
-                "ref": "#starterPackWithMembership",
-                "type": "ref"
-              }
+              "items": { "ref": "#starterPackWithMembership", "type": "ref" }
             }
           }
         },
@@ -26,9 +19,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "actor"
-        ],
+        "required": ["actor"],
         "properties": {
           "actor": {
             "type": "string",
@@ -41,18 +32,14 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Enumerates the starter packs created by the session user, and includes membership information about `actor` in those starter packs. Requires auth."
     },
     "starterPackWithMembership": {
       "type": "object",
-      "required": [
-        "starterPack"
-      ],
+      "required": ["starterPack"],
       "properties": {
         "listItem": {
           "ref": "app.bsky.graph.defs#listItemView",

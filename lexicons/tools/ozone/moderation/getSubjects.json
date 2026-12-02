@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "subjects"
-          ],
+          "required": ["subjects"],
           "properties": {
             "subjects": {
               "type": "array",
@@ -23,15 +21,11 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "subjects"
-        ],
+        "required": ["subjects"],
         "properties": {
           "subjects": {
             "type": "array",
-            "items": {
-              "type": "string"
-            },
+            "items": { "type": "string" },
             "maxLength": 100,
             "minLength": 1
           }

@@ -6,16 +6,11 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "verifications"
-          ],
+          "required": ["verifications"],
           "properties": {
             "verifications": {
               "type": "array",
-              "items": {
-                "ref": "#verificationInput",
-                "type": "ref"
-              },
+              "items": { "ref": "#verificationInput", "type": "ref" },
               "maxLength": 100,
               "description": "Array of verification requests to process"
             }
@@ -26,10 +21,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "verifications",
-            "failedVerifications"
-          ],
+          "required": ["verifications", "failedVerifications"],
           "properties": {
             "verifications": {
               "type": "array",
@@ -40,10 +32,7 @@
             },
             "failedVerifications": {
               "type": "array",
-              "items": {
-                "ref": "#grantError",
-                "type": "ref"
-              }
+              "items": { "ref": "#grantError", "type": "ref" }
             }
           }
         },
@@ -53,10 +42,7 @@
     },
     "grantError": {
       "type": "object",
-      "required": [
-        "error",
-        "subject"
-      ],
+      "required": ["error", "subject"],
       "properties": {
         "error": {
           "type": "string",
@@ -72,11 +58,7 @@
     },
     "verificationInput": {
       "type": "object",
-      "required": [
-        "subject",
-        "handle",
-        "displayName"
-      ],
+      "required": ["subject", "handle", "displayName"],
       "properties": {
         "handle": {
           "type": "string",

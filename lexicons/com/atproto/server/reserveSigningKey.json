@@ -19,9 +19,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "signingKey"
-          ],
+          "required": ["signingKey"],
           "properties": {
             "signingKey": {
               "type": "string",

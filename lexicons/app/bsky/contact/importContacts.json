@@ -6,10 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "token",
-            "contacts"
-          ],
+          "required": ["token", "contacts"],
           "properties": {
             "token": {
               "type": "string",
@@ -17,9 +14,7 @@
             },
             "contacts": {
               "type": "array",
-              "items": {
-                "type": "string"
-              },
+              "items": { "type": "string" },
               "maxLength": 1000,
               "minLength": 1,
               "description": "List of phone numbers in global E.164 format (e.g., '+12125550123'). Phone numbers that cannot be normalized into a valid phone number will be discarded. Should not repeat the 'phone' input used in `app.bsky.contact.verifyPhone`."
@@ -29,28 +24,16 @@
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "InvalidDid"
-        },
-        {
-          "name": "InvalidContacts"
-        },
-        {
-          "name": "TooManyContacts"
-        },
-        {
-          "name": "InvalidToken"
-        },
-        {
-          "name": "InternalError"
-        }
+        { "name": "InvalidDid" },
+        { "name": "InvalidContacts" },
+        { "name": "TooManyContacts" },
+        { "name": "InvalidToken" },
+        { "name": "InternalError" }
       ],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "matchesAndContactIndexes"
-          ],
+          "required": ["matchesAndContactIndexes"],
           "properties": {
             "matchesAndContactIndexes": {
               "type": "array",

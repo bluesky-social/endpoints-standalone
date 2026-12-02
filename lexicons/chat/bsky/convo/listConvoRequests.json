@@ -6,19 +6,15 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "requests"
-          ],
+          "required": ["requests"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "requests": {
               "type": "array",
               "items": {
                 "refs": [
                   "chat.bsky.convo.defs#convoView",
-                  "chat.bsky.group.defs#joinRequestView"
+                  "chat.bsky.group.defs#joinRequestConvoView"
                 ],
                 "type": "union"
               }
@@ -36,12 +32,10 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
-      "description": "[NOTE: This is under active development and should be considered unstable while this note is here]. Returns a page of incoming conversation requests for the user. Direct convo requests are returned as convoView; group join requests are returned as joinRequestView."
+      "description": "Returns a page of incoming conversation requests for the user. Direct convo requests are returned as convoView; group join requests made by the user are returned as joinRequestConvoView."
     }
   },
   "$type": "com.atproto.lexicon.schema",

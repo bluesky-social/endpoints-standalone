@@ -11,24 +11,10 @@
               "type": "string",
               "description": "A token received through com.atproto.identity.requestPlcOperationSignature"
             },
-            "services": {
-              "type": "unknown"
-            },
-            "alsoKnownAs": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "rotationKeys": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "verificationMethods": {
-              "type": "unknown"
-            }
+            "services": { "type": "unknown" },
+            "alsoKnownAs": { "type": "array", "items": { "type": "string" } },
+            "rotationKeys": { "type": "array", "items": { "type": "string" } },
+            "verificationMethods": { "type": "unknown" }
           }
         },
         "encoding": "application/json"
@@ -36,9 +22,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "operation"
-          ],
+          "required": ["operation"],
           "properties": {
             "operation": {
               "type": "unknown",

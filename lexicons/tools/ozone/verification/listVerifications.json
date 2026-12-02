@@ -6,13 +6,9 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "verifications"
-          ],
+          "required": ["verifications"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "verifications": {
               "type": "array",
               "items": {
@@ -34,25 +30,16 @@
             "minimum": 1,
             "description": "Maximum number of results to return"
           },
-          "cursor": {
-            "type": "string",
-            "description": "Pagination cursor"
-          },
+          "cursor": { "type": "string", "description": "Pagination cursor" },
           "issuers": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "did"
-            },
+            "items": { "type": "string", "format": "did" },
             "maxLength": 100,
             "description": "Filter to verifications from specific issuers"
           },
           "subjects": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "did"
-            },
+            "items": { "type": "string", "format": "did" },
             "maxLength": 100,
             "description": "Filter to specific verified DIDs"
           },
@@ -71,10 +58,7 @@
             "description": "Filter to verifications created before this timestamp"
           },
           "sortDirection": {
-            "enum": [
-              "asc",
-              "desc"
-            ],
+            "enum": ["asc", "desc"],
             "type": "string",
             "default": "desc",
             "description": "Sort direction for creation date"

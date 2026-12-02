@@ -6,14 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "draft"
-          ],
+          "required": ["draft"],
           "properties": {
-            "draft": {
-              "ref": "app.bsky.draft.defs#draft",
-              "type": "ref"
-            }
+            "draft": { "ref": "app.bsky.draft.defs#draft", "type": "ref" }
           }
         },
         "encoding": "application/json"
@@ -27,12 +22,11 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "id"
-          ],
+          "required": ["id"],
           "properties": {
             "id": {
               "type": "string",
+              "format": "tid",
               "description": "The ID of the created draft."
             }
           }

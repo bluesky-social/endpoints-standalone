@@ -6,22 +6,11 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "uri",
-            "repostedBy"
-          ],
+          "required": ["uri", "repostedBy"],
           "properties": {
-            "cid": {
-              "type": "string",
-              "format": "cid"
-            },
-            "uri": {
-              "type": "string",
-              "format": "at-uri"
-            },
-            "cursor": {
-              "type": "string"
-            },
+            "cid": { "type": "string", "format": "cid" },
+            "uri": { "type": "string", "format": "at-uri" },
+            "cursor": { "type": "string" },
             "repostedBy": {
               "type": "array",
               "items": {
@@ -35,9 +24,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "uri"
-        ],
+        "required": ["uri"],
         "properties": {
           "cid": {
             "type": "string",
@@ -55,9 +42,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Get a list of reposts for a given post."

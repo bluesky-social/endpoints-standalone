@@ -6,14 +6,8 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "priority"
-          ],
-          "properties": {
-            "priority": {
-              "type": "boolean"
-            }
-          }
+          "required": ["priority"],
+          "properties": { "priority": { "type": "boolean" } }
         },
         "encoding": "application/json"
       },

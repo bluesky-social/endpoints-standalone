@@ -3,10 +3,7 @@
   "defs": {
     "syncStatus": {
       "type": "object",
-      "required": [
-        "syncedAt",
-        "matchesCount"
-      ],
+      "required": ["syncedAt", "matchesCount"],
       "properties": {
         "syncedAt": {
           "type": "string",
@@ -22,10 +19,7 @@
     },
     "notification": {
       "type": "object",
-      "required": [
-        "from",
-        "to"
-      ],
+      "required": ["from", "to"],
       "properties": {
         "to": {
           "type": "string",
@@ -42,10 +36,7 @@
     },
     "matchAndContactIndex": {
       "type": "object",
-      "required": [
-        "match",
-        "contactIndex"
-      ],
+      "required": ["match", "contactIndex"],
       "properties": {
         "match": {
           "ref": "app.bsky.actor.defs#profileView",

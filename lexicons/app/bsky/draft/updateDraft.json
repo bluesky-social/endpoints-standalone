@@ -6,14 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "draft"
-          ],
+          "required": ["draft"],
           "properties": {
-            "draft": {
-              "ref": "app.bsky.draft.defs#draftWithId",
-              "type": "ref"
-            }
+            "draft": { "ref": "app.bsky.draft.defs#draftWithId", "type": "ref" }
           }
         },
         "encoding": "application/json"

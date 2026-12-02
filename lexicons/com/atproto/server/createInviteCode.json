@@ -6,17 +6,10 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "useCount"
-          ],
+          "required": ["useCount"],
           "properties": {
-            "useCount": {
-              "type": "integer"
-            },
-            "forAccount": {
-              "type": "string",
-              "format": "did"
-            }
+            "useCount": { "type": "integer" },
+            "forAccount": { "type": "string", "format": "did" }
           }
         },
         "encoding": "application/json"
@@ -24,14 +17,8 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "code"
-          ],
-          "properties": {
-            "code": {
-              "type": "string"
-            }
-          }
+          "required": ["code"],
+          "properties": { "code": { "type": "string" } }
         },
         "encoding": "application/json"
       },

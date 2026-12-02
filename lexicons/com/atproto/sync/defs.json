@@ -3,13 +3,7 @@
   "defs": {
     "hostStatus": {
       "type": "string",
-      "knownValues": [
-        "active",
-        "idle",
-        "offline",
-        "throttled",
-        "banned"
-      ]
+      "knownValues": ["active", "idle", "offline", "throttled", "banned"]
     }
   },
   "$type": "com.atproto.lexicon.schema",

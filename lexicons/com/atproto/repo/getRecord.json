@@ -3,41 +3,22 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "RecordNotFound"
-        }
-      ],
+      "errors": [{ "name": "RecordNotFound" }],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "uri",
-            "value"
-          ],
+          "required": ["uri", "value"],
           "properties": {
-            "cid": {
-              "type": "string",
-              "format": "cid"
-            },
-            "uri": {
-              "type": "string",
-              "format": "at-uri"
-            },
-            "value": {
-              "type": "unknown"
-            }
+            "cid": { "type": "string", "format": "cid" },
+            "uri": { "type": "string", "format": "at-uri" },
+            "value": { "type": "unknown" }
           }
         },
         "encoding": "application/json"
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "repo",
-          "collection",
-          "rkey"
-        ],
+        "required": ["repo", "collection", "rkey"],
         "properties": {
           "cid": {
             "type": "string",

@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "subject"
-          ],
+          "required": ["subject"],
           "properties": {
             "subject": {
               "type": "string",
@@ -19,19 +17,9 @@
         },
         "encoding": "application/json"
       },
-      "errors": [
-        {
-          "name": "InvalidDid"
-        },
-        {
-          "name": "InternalError"
-        }
-      ],
+      "errors": [{ "name": "InvalidDid" }, { "name": "InternalError" }],
       "output": {
-        "schema": {
-          "type": "object",
-          "properties": {}
-        },
+        "schema": { "type": "object", "properties": {} },
         "encoding": "application/json"
       },
       "description": "Removes a match that was found via contact import. It shouldn't appear again if the same contact is re-imported. Requires authentication."

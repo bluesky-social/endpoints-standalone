@@ -9,9 +9,7 @@
           "properties": {
             "urls": {
               "type": "array",
-              "items": {
-                "type": "string"
-              },
+              "items": { "type": "string" },
               "description": "Filter by specific URLs or domains"
             },
             "limit": {
@@ -33,10 +31,7 @@
               "type": "string",
               "default": "desc",
               "description": "Sort direction",
-              "knownValues": [
-                "asc",
-                "desc"
-              ]
+              "knownValues": ["asc", "desc"]
             }
           }
         },
@@ -45,9 +40,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "events"
-          ],
+          "required": ["events"],
           "properties": {
             "cursor": {
               "type": "string",

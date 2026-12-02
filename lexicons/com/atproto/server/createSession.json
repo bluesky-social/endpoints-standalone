@@ -6,14 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "identifier",
-            "password"
-          ],
+          "required": ["identifier", "password"],
           "properties": {
-            "password": {
-              "type": "string"
-            },
+            "password": { "type": "string" },
             "identifier": {
               "type": "string",
               "description": "Handle or other identifier supported by the server for the authenticating user."
@@ -22,69 +17,34 @@
               "type": "boolean",
               "description": "When true, instead of throwing error for takendown accounts, a valid response with a narrow scoped token will be returned"
             },
-            "authFactorToken": {
-              "type": "string"
-            }
+            "authFactorToken": { "type": "string" }
           }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "AccountTakedown"
-        },
-        {
-          "name": "AuthFactorTokenRequired"
-        }
+        { "name": "AccountTakedown" },
+        { "name": "AuthFactorTokenRequired" }
       ],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "accessJwt",
-            "refreshJwt",
-            "handle",
-            "did"
-          ],
+          "required": ["accessJwt", "refreshJwt", "handle", "did"],
           "properties": {
-            "did": {
-              "type": "string",
-              "format": "did"
-            },
-            "email": {
-              "type": "string"
-            },
-            "active": {
-              "type": "boolean"
-            },
-            "didDoc": {
-              "type": "unknown"
-            },
-            "handle": {
-              "type": "string",
-              "format": "handle"
-            },
+            "did": { "type": "string", "format": "did" },
+            "email": { "type": "string" },
+            "active": { "type": "boolean" },
+            "didDoc": { "type": "unknown" },
+            "handle": { "type": "string", "format": "handle" },
             "status": {
               "type": "string",
               "description": "If active=false, this optional field indicates a possible reason for why the account is not active. If active=false and no status is supplied, then the host makes no claim for why the repository is no longer being hosted.",
-              "knownValues": [
-                "takendown",
-                "suspended",
-                "deactivated"
-              ]
+              "knownValues": ["takendown", "suspended", "deactivated"]
             },
-            "accessJwt": {
-              "type": "string"
-            },
-            "refreshJwt": {
-              "type": "string"
-            },
-            "emailConfirmed": {
-              "type": "boolean"
-            },
-            "emailAuthFactor": {
-              "type": "boolean"
-            }
+            "accessJwt": { "type": "string" },
+            "refreshJwt": { "type": "string" },
+            "emailConfirmed": { "type": "boolean" },
+            "emailAuthFactor": { "type": "boolean" }
           }
         },
         "encoding": "application/json"

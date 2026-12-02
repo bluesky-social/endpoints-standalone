@@ -12,14 +12,9 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "relationships"
-          ],
+          "required": ["relationships"],
           "properties": {
-            "actor": {
-              "type": "string",
-              "format": "did"
-            },
+            "actor": { "type": "string", "format": "did" },
             "relationships": {
               "type": "array",
               "items": {
@@ -36,9 +31,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "actor"
-        ],
+        "required": ["actor"],
         "properties": {
           "actor": {
             "type": "string",
@@ -47,10 +40,7 @@
           },
           "others": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "at-identifier"
-            },
+            "items": { "type": "string", "format": "at-identifier" },
             "maxLength": 30,
             "description": "List of 'other' accounts to be related back to the primary."
           }

@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "id"
-          ],
+          "required": ["id"],
           "properties": {
             "id": {
               "type": "string",
@@ -27,9 +25,7 @@
               "type": "string",
               "description": "Subject of the message, used in emails."
             },
-            "disabled": {
-              "type": "boolean"
-            },
+            "disabled": { "type": "boolean" },
             "updatedBy": {
               "type": "string",
               "format": "did",
@@ -43,11 +39,7 @@
         },
         "encoding": "application/json"
       },
-      "errors": [
-        {
-          "name": "DuplicateTemplateName"
-        }
-      ],
+      "errors": [{ "name": "DuplicateTemplateName" }],
       "output": {
         "schema": {
           "ref": "tools.ozone.communication.defs#templateView",

@@ -6,43 +6,27 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "convoId",
-            "joinRule"
-          ],
+          "required": ["convoId", "joinRule"],
           "properties": {
-            "convoId": {
-              "type": "string"
-            },
+            "convoId": { "type": "string" },
             "joinRule": {
               "ref": "chat.bsky.group.defs#joinRule",
               "type": "ref"
             },
-            "requireApproval": {
-              "type": "boolean",
-              "default": false
-            }
+            "requireApproval": { "type": "boolean", "default": false }
           }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "EnabledJoinLinkAlreadyExists"
-        },
-        {
-          "name": "InvalidConvo"
-        },
-        {
-          "name": "InsufficientRole"
-        }
+        { "name": "EnabledJoinLinkAlreadyExists" },
+        { "name": "InvalidConvo" },
+        { "name": "InsufficientRole" }
       ],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "joinLink"
-          ],
+          "required": ["joinLink"],
           "properties": {
             "joinLink": {
               "ref": "chat.bsky.group.defs#joinLinkView",
@@ -52,7 +36,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "[NOTE: This is under active development and should be considered unstable while this note is here]. Creates a join link for the group convo."
+      "description": "Creates a join link for the group convo."
     }
   },
   "$type": "com.atproto.lexicon.schema",

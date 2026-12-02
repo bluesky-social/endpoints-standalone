@@ -6,14 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "identifier"
-          ],
+          "required": ["identifier"],
           "properties": {
-            "identifier": {
-              "type": "string",
-              "format": "at-identifier"
-            }
+            "identifier": { "type": "string", "format": "at-identifier" }
           }
         },
         "encoding": "application/json"

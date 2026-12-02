@@ -6,13 +6,9 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "subjectStatuses"
-          ],
+          "required": ["subjectStatuses"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "subjectStatuses": {
               "type": "array",
               "items": {
@@ -41,9 +37,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          },
+          "cursor": { "type": "string" },
           "comment": {
             "type": "string",
             "description": "Search subjects by keyword from comments"
@@ -69,12 +63,13 @@
             "enum": [
               "lastReviewedAt",
               "lastReportedAt",
+              "priorityScore",
               "reportedRecordsCount",
-              "takendownRecordsCount",
-              "priorityScore"
+              "takendownRecordsCount"
             ],
             "type": "string",
-            "default": "lastReportedAt"
+            "default": "lastReportedAt",
+            "description": "The reportedRecordsCount and takendownRecordsCount values are deprecated and use lastReportedAt instead."
           },
           "takendown": {
             "type": "boolean",
@@ -90,19 +85,11 @@
           },
           "collections": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "nsid"
-            },
+            "items": { "type": "string", "format": "nsid" },
             "maxLength": 20,
             "description": "If specified, subjects belonging to the given collections will be returned. When subjectType is set to 'account', this will be ignored."
           },
-          "excludeTags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
+          "excludeTags": { "type": "array", "items": { "type": "string" } },
           "reviewState": {
             "type": "string",
             "description": "Specify when fetching subjects in a certain state",
@@ -115,11 +102,8 @@
           },
           "subjectType": {
             "type": "string",
-            "description": "If specified, subjects of the given type (account or record) will be returned. When this is set to 'account' the 'collections' parameter will be ignored. When includeAllUserRecords or subject is set, this will be ignored.",
-            "knownValues": [
-              "account",
-              "record"
-            ]
+            "description": "If specified, subjects of the given type (account, record, or conversation) will be returned. When this is set to 'account' the 'collections' parameter will be ignored. When includeAllUserRecords or subject is set, this will be ignored.",
+            "knownValues": ["account", "record", "conversation"]
           },
           "includeMuted": {
             "type": "boolean",
@@ -136,19 +120,13 @@
             "description": "Search subjects reviewed after a given timestamp"
           },
           "sortDirection": {
-            "enum": [
-              "asc",
-              "desc"
-            ],
+            "enum": ["asc", "desc"],
             "type": "string",
             "default": "desc"
           },
           "ignoreSubjects": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            }
+            "items": { "type": "string", "format": "uri" }
           },
           "lastReviewedBy": {
             "type": "string",
@@ -172,9 +150,7 @@
           },
           "hostingStatuses": {
             "type": "array",
-            "items": {
-              "type": "string"
-            },
+            "items": { "type": "string" },
             "description": "Search subjects by the status of the associated record/account"
           },
           "minPriorityScore": {
@@ -186,13 +162,7 @@
           "ageAssuranceState": {
             "type": "string",
             "description": "If specified, only subjects with the given age assurance state will be returned.",
-            "knownValues": [
-              "pending",
-              "assured",
-              "unknown",
-              "reset",
-              "blocked"
-            ]
+            "knownValues": ["pending", "assured", "unknown", "reset", "blocked"]
           },
           "hostingDeletedAfter": {
             "type": "string",
@@ -217,18 +187,6 @@
           "includeAllUserRecords": {
             "type": "boolean",
             "description": "All subjects, or subjects from given 'collections' param, belonging to the account specified in the 'subject' param will be returned."
-          },
-          "minAccountSuspendCount": {
-            "type": "integer",
-            "description": "If specified, only subjects that belong to an account that has at least this many suspensions will be returned."
-          },
-          "minReportedRecordsCount": {
-            "type": "integer",
-            "description": "If specified, only subjects that belong to an account that has at least this many reported records will be returned."
-          },
-          "minTakendownRecordsCount": {
-            "type": "integer",
-            "description": "If specified, only subjects that belong to an account that has at least this many taken down records will be returned."
           }
         }
       },

@@ -3,14 +3,7 @@
   "defs": {
     "main": {
       "type": "procedure",
-      "errors": [
-        {
-          "name": "InvalidToken"
-        },
-        {
-          "name": "ExpiredToken"
-        }
-      ],
+      "errors": [{ "name": "InvalidToken" }, { "name": "ExpiredToken" }],
       "description": "Delete the current session. Requires auth using the 'refreshJwt' (not the 'accessJwt')."
     }
   },

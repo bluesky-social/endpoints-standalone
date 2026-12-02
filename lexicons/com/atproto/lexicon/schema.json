@@ -6,9 +6,7 @@
       "type": "record",
       "record": {
         "type": "object",
-        "required": [
-          "lexicon"
-        ],
+        "required": ["lexicon"],
         "properties": {
           "lexicon": {
             "type": "integer",

@@ -6,13 +6,9 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "accounts"
-          ],
+          "required": ["accounts"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "accounts": {
               "type": "array",
               "items": {
@@ -27,18 +23,14 @@
       "parameters": {
         "type": "params",
         "properties": {
-          "email": {
-            "type": "string"
-          },
+          "email": { "type": "string" },
           "limit": {
             "type": "integer",
             "default": 50,
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Get list of accounts that matches your search query."

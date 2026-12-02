@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "hostname"
-          ],
+          "required": ["hostname"],
           "properties": {
             "hostname": {
               "type": "string",

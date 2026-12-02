@@ -4,27 +4,15 @@
     "main": {
       "type": "query",
       "errors": [
-        {
-          "name": "RepoNotFound"
-        },
-        {
-          "name": "RepoTakendown"
-        },
-        {
-          "name": "RepoSuspended"
-        },
-        {
-          "name": "RepoDeactivated"
-        }
+        { "name": "RepoNotFound" },
+        { "name": "RepoTakendown" },
+        { "name": "RepoSuspended" },
+        { "name": "RepoDeactivated" }
       ],
-      "output": {
-        "encoding": "application/vnd.ipld.car"
-      },
+      "output": { "encoding": "application/vnd.ipld.car" },
       "parameters": {
         "type": "params",
-        "required": [
-          "did"
-        ],
+        "required": ["did"],
         "properties": {
           "did": {
             "type": "string",

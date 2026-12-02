@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "communicationTemplates"
-          ],
+          "required": ["communicationTemplates"],
           "properties": {
             "communicationTemplates": {
               "type": "array",

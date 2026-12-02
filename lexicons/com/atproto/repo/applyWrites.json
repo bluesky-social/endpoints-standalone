@@ -6,10 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "repo",
-            "writes"
-          ],
+          "required": ["repo", "writes"],
           "properties": {
             "repo": {
               "type": "string",
@@ -19,11 +16,7 @@
             "writes": {
               "type": "array",
               "items": {
-                "refs": [
-                  "#create",
-                  "#update",
-                  "#delete"
-                ],
+                "refs": ["#create", "#update", "#delete"],
                 "type": "union",
                 "closed": true
               }
@@ -59,11 +52,7 @@
             "results": {
               "type": "array",
               "items": {
-                "refs": [
-                  "#createResult",
-                  "#updateResult",
-                  "#deleteResult"
-                ],
+                "refs": ["#createResult", "#updateResult", "#deleteResult"],
                 "type": "union",
                 "closed": true
               }
@@ -76,10 +65,7 @@
     },
     "create": {
       "type": "object",
-      "required": [
-        "collection",
-        "value"
-      ],
+      "required": ["collection", "value"],
       "properties": {
         "rkey": {
           "type": "string",
@@ -87,106 +73,52 @@
           "maxLength": 512,
           "description": "NOTE: maxLength is redundant with record-key format. Keeping it temporarily to ensure backwards compatibility."
         },
-        "value": {
-          "type": "unknown"
-        },
-        "collection": {
-          "type": "string",
-          "format": "nsid"
-        }
+        "value": { "type": "unknown" },
+        "collection": { "type": "string", "format": "nsid" }
       },
       "description": "Operation which creates a new record."
     },
     "delete": {
       "type": "object",
-      "required": [
-        "collection",
-        "rkey"
-      ],
+      "required": ["collection", "rkey"],
       "properties": {
-        "rkey": {
-          "type": "string",
-          "format": "record-key"
-        },
-        "collection": {
-          "type": "string",
-          "format": "nsid"
-        }
+        "rkey": { "type": "string", "format": "record-key" },
+        "collection": { "type": "string", "format": "nsid" }
       },
       "description": "Operation which deletes an existing record."
     },
     "update": {
       "type": "object",
-      "required": [
-        "collection",
-        "rkey",
-        "value"
-      ],
+      "required": ["collection", "rkey", "value"],
       "properties": {
-        "rkey": {
-          "type": "string",
-          "format": "record-key"
-        },
-        "value": {
-          "type": "unknown"
-        },
-        "collection": {
-          "type": "string",
-          "format": "nsid"
-        }
+        "rkey": { "type": "string", "format": "record-key" },
+        "value": { "type": "unknown" },
+        "collection": { "type": "string", "format": "nsid" }
       },
       "description": "Operation which updates an existing record."
     },
     "createResult": {
       "type": "object",
-      "required": [
-        "uri",
-        "cid"
-      ],
+      "required": ["uri", "cid"],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "uri": {
-          "type": "string",
-          "format": "at-uri"
-        },
+        "cid": { "type": "string", "format": "cid" },
+        "uri": { "type": "string", "format": "at-uri" },
         "validationStatus": {
           "type": "string",
-          "knownValues": [
-            "valid",
-            "unknown"
-          ]
+          "knownValues": ["valid", "unknown"]
         }
       }
     },
-    "deleteResult": {
-      "type": "object",
-      "required": [],
-      "properties": {}
-    },
+    "deleteResult": { "type": "object", "required": [], "properties": {} },
     "updateResult": {
       "type": "object",
-      "required": [
-        "uri",
-        "cid"
-      ],
+      "required": ["uri", "cid"],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "uri": {
-          "type": "string",
-          "format": "at-uri"
-        },
+        "cid": { "type": "string", "format": "cid" },
+        "uri": { "type": "string", "format": "at-uri" },
         "validationStatus": {
           "type": "string",
-          "knownValues": [
-            "valid",
-            "unknown"
-          ]
+          "knownValues": ["valid", "unknown"]
         }
       }
     }

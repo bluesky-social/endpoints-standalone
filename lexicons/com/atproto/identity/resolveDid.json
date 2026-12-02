@@ -16,9 +16,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "didDoc"
-          ],
+          "required": ["didDoc"],
           "properties": {
             "didDoc": {
               "type": "unknown",
@@ -30,9 +28,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "did"
-        ],
+        "required": ["did"],
         "properties": {
           "did": {
             "type": "string",

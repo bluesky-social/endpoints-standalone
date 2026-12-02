@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "repos"
-          ],
+          "required": ["repos"],
           "properties": {
             "repos": {
               "type": "array",
@@ -17,9 +15,7 @@
                 "type": "ref"
               }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
@@ -27,9 +23,7 @@
       "parameters": {
         "type": "params",
         "properties": {
-          "q": {
-            "type": "string"
-          },
+          "q": { "type": "string" },
           "term": {
             "type": "string",
             "description": "DEPRECATED: use 'q' instead"
@@ -40,9 +34,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Find repositories based on a search term."

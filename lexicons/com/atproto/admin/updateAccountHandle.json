@@ -6,19 +6,10 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "did",
-            "handle"
-          ],
+          "required": ["did", "handle"],
           "properties": {
-            "did": {
-              "type": "string",
-              "format": "did"
-            },
-            "handle": {
-              "type": "string",
-              "format": "handle"
-            }
+            "did": { "type": "string", "format": "did" },
+            "handle": { "type": "string", "format": "handle" }
           }
         },
         "encoding": "application/json"

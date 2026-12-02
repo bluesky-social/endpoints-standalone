@@ -6,13 +6,9 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "subscriptions"
-          ],
+          "required": ["subscriptions"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "subscriptions": {
               "type": "array",
               "items": {
@@ -33,9 +29,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Enumerate all accounts to which the requesting account is subscribed to receive notifications for. Requires auth."

@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "jobStatus"
-          ],
+          "required": ["jobStatus"],
           "properties": {
             "jobStatus": {
               "ref": "app.bsky.video.defs#jobStatus",
@@ -20,14 +18,8 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "jobId"
-        ],
-        "properties": {
-          "jobId": {
-            "type": "string"
-          }
-        }
+        "required": ["jobId"],
+        "properties": { "jobId": { "type": "string" } }
       },
       "description": "Get status details for a video processing job."
     }

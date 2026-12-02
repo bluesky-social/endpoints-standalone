@@ -3,11 +3,7 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "RecordNotFound"
-        }
-      ],
+      "errors": [{ "name": "RecordNotFound" }],
       "output": {
         "schema": {
           "ref": "tools.ozone.moderation.defs#recordViewDetail",
@@ -17,18 +13,10 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "uri"
-        ],
+        "required": ["uri"],
         "properties": {
-          "cid": {
-            "type": "string",
-            "format": "cid"
-          },
-          "uri": {
-            "type": "string",
-            "format": "at-uri"
-          }
+          "cid": { "type": "string", "format": "cid" },
+          "uri": { "type": "string", "format": "at-uri" }
         }
       },
       "description": "Get details about a record."

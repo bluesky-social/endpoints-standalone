@@ -6,15 +6,8 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "did"
-          ],
-          "properties": {
-            "did": {
-              "type": "string",
-              "format": "did"
-            }
-          }
+          "required": ["did"],
+          "properties": { "did": { "type": "string", "format": "did" } }
         },
         "encoding": "application/json"
       },

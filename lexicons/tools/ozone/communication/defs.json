@@ -13,33 +13,20 @@
         "updatedAt"
       ],
       "properties": {
-        "id": {
-          "type": "string"
-        },
+        "id": { "type": "string" },
         "lang": {
           "type": "string",
           "format": "language",
           "description": "Message language."
         },
-        "name": {
-          "type": "string",
-          "description": "Name of the template."
-        },
+        "name": { "type": "string", "description": "Name of the template." },
         "subject": {
           "type": "string",
           "description": "Content of the template, can contain markdown and variable placeholders."
         },
-        "disabled": {
-          "type": "boolean"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "disabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "updatedAt": { "type": "string", "format": "datetime" },
         "lastUpdatedBy": {
           "type": "string",
           "format": "did",

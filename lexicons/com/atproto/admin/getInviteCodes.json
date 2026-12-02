@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "codes"
-          ],
+          "required": ["codes"],
           "properties": {
             "codes": {
               "type": "array",
@@ -17,9 +15,7 @@
                 "type": "ref"
               }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
@@ -30,10 +26,7 @@
           "sort": {
             "type": "string",
             "default": "recent",
-            "knownValues": [
-              "recent",
-              "usage"
-            ]
+            "knownValues": ["recent", "usage"]
           },
           "limit": {
             "type": "integer",
@@ -41,9 +34,7 @@
             "maximum": 500,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Get an admin view of invite codes."

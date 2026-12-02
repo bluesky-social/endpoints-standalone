@@ -3,31 +3,19 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "RepoNotFound"
-        }
-      ],
+      "errors": [{ "name": "RepoNotFound" }],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "did",
-            "active"
-          ],
+          "required": ["did", "active"],
           "properties": {
-            "did": {
-              "type": "string",
-              "format": "did"
-            },
+            "did": { "type": "string", "format": "did" },
             "rev": {
               "type": "string",
               "format": "tid",
               "description": "Optional field, the current rev of the repo, if active=true"
             },
-            "active": {
-              "type": "boolean"
-            },
+            "active": { "type": "boolean" },
             "status": {
               "type": "string",
               "description": "If active=false, this optional field indicates a possible reason for why the account is not active. If active=false and no status is supplied, then the host makes no claim for why the repository is no longer being hosted.",
@@ -46,9 +34,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "did"
-        ],
+        "required": ["did"],
         "properties": {
           "did": {
             "type": "string",

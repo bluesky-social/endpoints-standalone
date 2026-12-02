@@ -6,19 +6,12 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "accounts"
-          ],
+          "required": ["accounts"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "accounts": {
               "type": "array",
-              "items": {
-                "ref": "#relatedAccount",
-                "type": "ref"
-              }
+              "items": { "ref": "#relatedAccount", "type": "ref" }
             }
           }
         },
@@ -26,32 +19,23 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "did"
-        ],
+        "required": ["did"],
         "properties": {
-          "did": {
-            "type": "string",
-            "format": "did"
-          },
+          "did": { "type": "string", "format": "did" },
           "limit": {
             "type": "integer",
             "default": 50,
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Get accounts that share some matching threat signatures with the root account."
     },
     "relatedAccount": {
       "type": "object",
-      "required": [
-        "account"
-      ],
+      "required": ["account"],
       "properties": {
         "account": {
           "ref": "com.atproto.admin.defs#accountView",

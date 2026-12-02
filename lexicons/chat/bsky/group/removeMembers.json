@@ -6,50 +6,30 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "convoId",
-            "members"
-          ],
+          "required": ["convoId", "members"],
           "properties": {
-            "convoId": {
-              "type": "string"
-            },
+            "convoId": { "type": "string" },
             "members": {
               "type": "array",
-              "items": {
-                "type": "string",
-                "format": "did"
-              },
+              "items": { "type": "string", "format": "did" },
               "minLength": 1
             }
           }
         },
         "encoding": "application/json"
       },
-      "errors": [
-        {
-          "name": "InvalidConvo"
-        },
-        {
-          "name": "InsufficientRole"
-        }
-      ],
+      "errors": [{ "name": "InvalidConvo" }, { "name": "InsufficientRole" }],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "convo"
-          ],
+          "required": ["convo"],
           "properties": {
-            "convo": {
-              "ref": "chat.bsky.convo.defs#convoView",
-              "type": "ref"
-            }
+            "convo": { "ref": "chat.bsky.convo.defs#convoView", "type": "ref" }
           }
         },
         "encoding": "application/json"
       },
-      "description": "[NOTE: This is under active development and should be considered unstable while this note is here]. Removes members from a group. This deletes convo memberships, doesn't just set a status."
+      "description": "Removes members from a group. This deletes convo memberships, doesn't just set a status."
     }
   },
   "$type": "com.atproto.lexicon.schema",

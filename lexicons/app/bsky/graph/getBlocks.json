@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "blocks"
-          ],
+          "required": ["blocks"],
           "properties": {
             "blocks": {
               "type": "array",
@@ -17,9 +15,7 @@
                 "type": "ref"
               }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
@@ -33,9 +29,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Enumerates which accounts the requesting account is currently blocking. Requires auth."

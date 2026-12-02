@@ -7,18 +7,8 @@
         "schema": {
           "type": "object",
           "properties": {
-            "codes": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "accounts": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
+            "codes": { "type": "array", "items": { "type": "string" } },
+            "accounts": { "type": "array", "items": { "type": "string" } }
           }
         },
         "encoding": "application/json"

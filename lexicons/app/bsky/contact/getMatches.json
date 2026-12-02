@@ -4,29 +4,17 @@
     "main": {
       "type": "query",
       "errors": [
-        {
-          "name": "InvalidDid"
-        },
-        {
-          "name": "InvalidLimit"
-        },
-        {
-          "name": "InvalidCursor"
-        },
-        {
-          "name": "InternalError"
-        }
+        { "name": "InvalidDid" },
+        { "name": "InvalidLimit" },
+        { "name": "InvalidCursor" },
+        { "name": "InternalError" }
       ],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "matches"
-          ],
+          "required": ["matches"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "matches": {
               "type": "array",
               "items": {
@@ -47,9 +35,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Returns the matched contacts (contacts that were mutually imported). Excludes dismissed matches. Requires authentication."

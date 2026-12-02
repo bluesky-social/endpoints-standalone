@@ -6,51 +6,35 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "convoId",
-            "name"
-          ],
+          "required": ["convoId", "name"],
           "properties": {
             "name": {
               "type": "string",
-              "maxLength": 1280,
+              "maxLength": 500,
               "minLength": 1,
-              "maxGraphemes": 128
+              "maxGraphemes": 50
             },
-            "convoId": {
-              "type": "string"
-            }
+            "convoId": { "type": "string" }
           }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "ConvoLocked"
-        },
-        {
-          "name": "InvalidConvo"
-        },
-        {
-          "name": "InsufficientRole"
-        }
+        { "name": "ConvoLocked" },
+        { "name": "InvalidConvo" },
+        { "name": "InsufficientRole" }
       ],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "convo"
-          ],
+          "required": ["convo"],
           "properties": {
-            "convo": {
-              "ref": "chat.bsky.convo.defs#convoView",
-              "type": "ref"
-            }
+            "convo": { "ref": "chat.bsky.convo.defs#convoView", "type": "ref" }
           }
         },
         "encoding": "application/json"
       },
-      "description": "[NOTE: This is under active development and should be considered unstable while this note is here]. Edits group settings."
+      "description": "Edits group settings."
     }
   },
   "$type": "com.atproto.lexicon.schema",

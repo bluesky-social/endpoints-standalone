@@ -6,33 +6,21 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "canChat"
-          ],
+          "required": ["canChat"],
           "properties": {
-            "convo": {
-              "ref": "chat.bsky.convo.defs#convoView",
-              "type": "ref"
-            },
-            "canChat": {
-              "type": "boolean"
-            }
+            "convo": { "ref": "chat.bsky.convo.defs#convoView", "type": "ref" },
+            "canChat": { "type": "boolean" }
           }
         },
         "encoding": "application/json"
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "members"
-        ],
+        "required": ["members"],
         "properties": {
           "members": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "did"
-            },
+            "items": { "type": "string", "format": "did" },
             "maxLength": 10,
             "minLength": 1
           }

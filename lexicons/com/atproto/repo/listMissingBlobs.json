@@ -6,20 +6,13 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "blobs"
-          ],
+          "required": ["blobs"],
           "properties": {
             "blobs": {
               "type": "array",
-              "items": {
-                "ref": "#recordBlob",
-                "type": "ref"
-              }
+              "items": { "ref": "#recordBlob", "type": "ref" }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
@@ -33,28 +26,17 @@
             "maximum": 1000,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Returns a list of missing blobs for the requesting account. Intended to be used in the account migration flow."
     },
     "recordBlob": {
       "type": "object",
-      "required": [
-        "cid",
-        "recordUri"
-      ],
+      "required": ["cid", "recordUri"],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "recordUri": {
-          "type": "string",
-          "format": "at-uri"
-        }
+        "cid": { "type": "string", "format": "cid" },
+        "recordUri": { "type": "string", "format": "at-uri" }
       }
     }
   },

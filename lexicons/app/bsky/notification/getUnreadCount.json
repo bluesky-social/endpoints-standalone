@@ -6,26 +6,18 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "count"
-          ],
-          "properties": {
-            "count": {
-              "type": "integer"
-            }
-          }
+          "required": ["count"],
+          "properties": { "count": { "type": "integer" } }
         },
         "encoding": "application/json"
       },
       "parameters": {
         "type": "params",
         "properties": {
-          "seenAt": {
-            "type": "string",
-            "format": "datetime"
-          },
+          "seenAt": { "type": "string", "format": "datetime" },
           "priority": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Deprecated: this parameter is ignored."
           }
         }
       },

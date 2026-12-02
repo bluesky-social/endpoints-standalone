@@ -6,11 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "event",
-            "subject",
-            "createdBy"
-          ],
+          "required": ["event", "subject", "createdBy"],
           "properties": {
             "event": {
               "refs": [
@@ -53,29 +49,26 @@
               ],
               "type": "union"
             },
-            "createdBy": {
-              "type": "string",
-              "format": "did"
-            },
+            "createdBy": { "type": "string", "format": "did" },
             "externalId": {
               "type": "string",
               "description": "An optional external ID for the event, used to deduplicate events from external systems. Fails when an event of same type with the same external ID exists for the same subject."
             },
+            "reportAction": {
+              "ref": "#reportAction",
+              "type": "ref",
+              "description": "Optional report-level targeting. If provided, this event will be linked to specific reports and reporters may be notified."
+            },
             "subjectBlobCids": {
               "type": "array",
-              "items": {
-                "type": "string",
-                "format": "cid"
-              }
+              "items": { "type": "string", "format": "cid" }
             }
           }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "SubjectHasAction"
-        },
+        { "name": "SubjectHasAction" },
         {
           "name": "DuplicateExternalId",
           "description": "An event with the same external ID already exists for the subject."
@@ -89,6 +82,59 @@
         "encoding": "application/json"
       },
       "description": "Take a moderation action on an actor."
+    },
+    "reportAction": {
+      "type": "object",
+      "properties": {
+        "all": {
+          "type": "boolean",
+          "description": "Target ALL reports on the subject. Excludes assigned and escalated reports."
+        },
+        "ids": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "description": "Target specific report IDs"
+        },
+        "note": {
+          "type": "string",
+          "description": "Note to send to reporter(s) when actioning their report"
+        },
+        "types": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Target reports matching these report types on the subject (fully qualified NSIDs). Excludes assigned and escalated reports."
+        },
+        "allOwned": {
+          "type": "boolean",
+          "description": "Target all eligible reports on the account and its owned subjects, including records, messages, and conversations. Only valid for account subjects and events that close reports. Excludes assigned, escalated, and actively assigned reports unless explicitly targeted by ID."
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "refs": [
+              "com.atproto.admin.defs#repoRef",
+              "com.atproto.repo.strongRef"
+            ],
+            "type": "union"
+          },
+          "maxLength": 100,
+          "description": "Expands report targeting to include additional subjects. Requires event subject to be an account. Mutually exclusive with `subjectTypes`."
+        },
+        "isAutomated": {
+          "type": "boolean",
+          "description": "Set true when the report activities are created by an automated process."
+        },
+        "subjectTypes": {
+          "type": "array",
+          "items": {
+            "enum": ["account", "record", "message", "conversation"],
+            "type": "string"
+          },
+          "maxLength": 4,
+          "description": "Expands report targeting to include owned subjects of these types. Requires event subject to be an account. Mutually exclusive with `subjects`."
+        }
+      },
+      "description": "Target specific reports when emitting a moderation event"
     }
   },
   "$type": "com.atproto.lexicon.schema",

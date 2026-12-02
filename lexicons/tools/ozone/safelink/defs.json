@@ -14,43 +14,30 @@
         "createdAt"
       ],
       "properties": {
-        "id": {
-          "type": "integer",
-          "description": "Auto-incrementing row ID"
-        },
+        "id": { "type": "integer", "description": "Auto-incrementing row ID" },
         "url": {
           "type": "string",
           "description": "The URL that this rule applies to"
         },
-        "action": {
-          "ref": "#actionType",
-          "type": "ref"
-        },
-        "reason": {
-          "ref": "#reasonType",
-          "type": "ref"
+        "action": { "ref": "#actionType", "type": "ref" },
+        "reason": { "ref": "#reasonType", "type": "ref" },
+        "source": {
+          "type": "string",
+          "default": "ozone/default",
+          "description": "Source of the decision"
         },
         "comment": {
           "type": "string",
           "description": "Optional comment about the decision"
         },
-        "pattern": {
-          "ref": "#patternType",
-          "type": "ref"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "pattern": { "ref": "#patternType", "type": "ref" },
+        "createdAt": { "type": "string", "format": "datetime" },
         "createdBy": {
           "type": "string",
           "format": "did",
           "description": "DID of the user who created this rule"
         },
-        "eventType": {
-          "ref": "#eventType",
-          "type": "ref"
-        }
+        "eventType": { "ref": "#eventType", "type": "ref" }
       },
       "description": "An event for URL safety decisions"
     },
@@ -70,22 +57,18 @@
           "type": "string",
           "description": "The URL or domain to apply the rule to"
         },
-        "action": {
-          "ref": "#actionType",
-          "type": "ref"
-        },
-        "reason": {
-          "ref": "#reasonType",
-          "type": "ref"
+        "action": { "ref": "#actionType", "type": "ref" },
+        "reason": { "ref": "#reasonType", "type": "ref" },
+        "source": {
+          "type": "string",
+          "default": "ozone/default",
+          "description": "Source of the rule"
         },
         "comment": {
           "type": "string",
           "description": "Optional comment about the decision"
         },
-        "pattern": {
-          "ref": "#patternType",
-          "type": "ref"
-        },
+        "pattern": { "ref": "#patternType", "type": "ref" },
         "createdAt": {
           "type": "string",
           "format": "datetime",
@@ -102,40 +85,21 @@
           "description": "Timestamp when the rule was last updated"
         }
       },
-      "description": "Input for creating a URL safety rule"
+      "description": "An active URL safety rule"
     },
     "eventType": {
       "type": "string",
-      "knownValues": [
-        "addRule",
-        "updateRule",
-        "removeRule"
-      ]
+      "knownValues": ["addRule", "updateRule", "removeRule"]
     },
     "actionType": {
       "type": "string",
-      "knownValues": [
-        "block",
-        "warn",
-        "whitelist"
-      ]
+      "knownValues": ["block", "warn", "whitelist"]
     },
     "reasonType": {
       "type": "string",
-      "knownValues": [
-        "csam",
-        "spam",
-        "phishing",
-        "none"
-      ]
+      "knownValues": ["csam", "spam", "phishing", "none"]
     },
-    "patternType": {
-      "type": "string",
-      "knownValues": [
-        "domain",
-        "url"
-      ]
-    }
+    "patternType": { "type": "string", "knownValues": ["domain", "url"] }
   },
   "$type": "com.atproto.lexicon.schema",
   "lexicon": 1

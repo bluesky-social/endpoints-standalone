@@ -6,18 +6,13 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "account"
-          ],
+          "required": ["account"],
           "properties": {
             "note": {
               "type": "string",
               "description": "Optional reason for disabled invites."
             },
-            "account": {
-              "type": "string",
-              "format": "did"
-            }
+            "account": { "type": "string", "format": "did" }
           }
         },
         "encoding": "application/json"

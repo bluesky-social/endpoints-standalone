@@ -6,61 +6,35 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "code"
-          ],
-          "properties": {
-            "code": {
-              "type": "string"
-            }
-          }
+          "required": ["code"],
+          "properties": { "code": { "type": "string" } }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "ConvoLocked"
-        },
-        {
-          "name": "FollowRequired"
-        },
-        {
-          "name": "InvalidCode"
-        },
-        {
-          "name": "LinkDisabled"
-        },
-        {
-          "name": "MemberLimitReached"
-        },
-        {
-          "name": "UserKicked"
-        }
+        { "name": "ConvoLocked" },
+        { "name": "FollowRequired" },
+        { "name": "InvalidCode" },
+        { "name": "LinkDisabled" },
+        { "name": "MemberLimitReached" },
+        { "name": "UserKicked" }
       ],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "status"
-          ],
+          "required": ["status"],
           "properties": {
             "convo": {
               "ref": "chat.bsky.convo.defs#convoView",
               "type": "ref",
               "description": "The group convo joined. This is only present in the case of status=joined"
             },
-            "status": {
-              "type": "string",
-              "knownValues": [
-                "joined",
-                "pending"
-              ]
-            }
+            "status": { "type": "string", "knownValues": ["joined", "pending"] }
           }
         },
         "encoding": "application/json"
       },
-      "description": "[NOTE: This is under active development and should be considered unstable while this note is here]. Sends a request to join a group (via join link) to the group owner. Action taken by the prospective group member."
+      "description": "Sends a request to join a group (via join link) to the group owner. Action taken by the prospective group member."
     }
   },
   "$type": "com.atproto.lexicon.schema",

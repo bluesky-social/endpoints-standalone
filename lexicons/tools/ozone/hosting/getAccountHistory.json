@@ -6,19 +6,12 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "events"
-          ],
+          "required": ["events"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "events": {
               "type": "array",
-              "items": {
-                "ref": "#event",
-                "type": "ref"
-              }
+              "items": { "ref": "#event", "type": "ref" }
             }
           }
         },
@@ -26,23 +19,16 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "did"
-        ],
+        "required": ["did"],
         "properties": {
-          "did": {
-            "type": "string",
-            "format": "did"
-          },
+          "did": { "type": "string", "format": "did" },
           "limit": {
             "type": "integer",
             "default": 50,
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          },
+          "cursor": { "type": "string" },
           "events": {
             "type": "array",
             "items": {
@@ -62,11 +48,7 @@
     },
     "event": {
       "type": "object",
-      "required": [
-        "details",
-        "createdBy",
-        "createdAt"
-      ],
+      "required": ["details", "createdBy", "createdAt"],
       "properties": {
         "details": {
           "refs": [
@@ -78,67 +60,34 @@
           ],
           "type": "union"
         },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "createdBy": {
-          "type": "string"
-        }
+        "createdAt": { "type": "string", "format": "datetime" },
+        "createdBy": { "type": "string" }
       }
     },
     "emailUpdated": {
       "type": "object",
-      "required": [
-        "email"
-      ],
-      "properties": {
-        "email": {
-          "type": "string"
-        }
-      }
+      "required": ["email"],
+      "properties": { "email": { "type": "string" } }
     },
     "handleUpdated": {
       "type": "object",
-      "required": [
-        "handle"
-      ],
-      "properties": {
-        "handle": {
-          "type": "string",
-          "format": "handle"
-        }
-      }
+      "required": ["handle"],
+      "properties": { "handle": { "type": "string", "format": "handle" } }
     },
     "accountCreated": {
       "type": "object",
       "required": [],
       "properties": {
-        "email": {
-          "type": "string"
-        },
-        "handle": {
-          "type": "string",
-          "format": "handle"
-        }
+        "email": { "type": "string" },
+        "handle": { "type": "string", "format": "handle" }
       }
     },
     "emailConfirmed": {
       "type": "object",
-      "required": [
-        "email"
-      ],
-      "properties": {
-        "email": {
-          "type": "string"
-        }
-      }
+      "required": ["email"],
+      "properties": { "email": { "type": "string" } }
     },
-    "passwordUpdated": {
-      "type": "object",
-      "required": [],
-      "properties": {}
-    }
+    "passwordUpdated": { "type": "object", "required": [], "properties": {} }
   },
   "$type": "com.atproto.lexicon.schema",
   "lexicon": 1

@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "records"
-          ],
+          "required": ["records"],
           "properties": {
             "records": {
               "type": "array",
@@ -26,16 +24,11 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "uris"
-        ],
+        "required": ["uris"],
         "properties": {
           "uris": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "at-uri"
-            },
+            "items": { "type": "string", "format": "at-uri" },
             "maxLength": 100
           }
         }

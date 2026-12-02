@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "subject"
-          ],
+          "required": ["subject"],
           "properties": {
             "subject": {
               "refs": [
@@ -33,18 +31,9 @@
       "parameters": {
         "type": "params",
         "properties": {
-          "did": {
-            "type": "string",
-            "format": "did"
-          },
-          "uri": {
-            "type": "string",
-            "format": "at-uri"
-          },
-          "blob": {
-            "type": "string",
-            "format": "cid"
-          }
+          "did": { "type": "string", "format": "did" },
+          "uri": { "type": "string", "format": "at-uri" },
+          "blob": { "type": "string", "format": "cid" }
         }
       },
       "description": "Get the service-specific admin status of a subject (account, record, or blob)."

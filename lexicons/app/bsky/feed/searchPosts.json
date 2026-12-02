@@ -3,28 +3,17 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "BadQueryString"
-        }
-      ],
+      "errors": [{ "name": "BadQueryString" }],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "posts"
-          ],
+          "required": ["posts"],
           "properties": {
             "posts": {
               "type": "array",
-              "items": {
-                "ref": "app.bsky.feed.defs#postView",
-                "type": "ref"
-              }
+              "items": { "ref": "app.bsky.feed.defs#postView", "type": "ref" }
             },
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "hitsTotal": {
               "type": "integer",
               "description": "Count of search hits. Optional, may be rounded/truncated, and may not be possible to paginate through all hits."
@@ -35,9 +24,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "q"
-        ],
+        "required": ["q"],
         "properties": {
           "q": {
             "type": "string",
@@ -45,11 +32,7 @@
           },
           "tag": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "maxLength": 640,
-              "maxGraphemes": 64
-            },
+            "items": { "type": "string", "maxLength": 640, "maxGraphemes": 64 },
             "description": "Filter to posts with the given tag (hashtag), based on rich-text facet or tag field. Do not include the hash (#) prefix. Multiple tags can be specified, with 'AND' matching."
           },
           "url": {
@@ -66,10 +49,7 @@
             "type": "string",
             "default": "latest",
             "description": "Specifies the ranking order of results.",
-            "knownValues": [
-              "top",
-              "latest"
-            ]
+            "knownValues": ["top", "latest"]
           },
           "limit": {
             "type": "integer",

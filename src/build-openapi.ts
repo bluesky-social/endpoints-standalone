@@ -113,15 +113,9 @@ import {
 
 /**
  * Lexicon source trees, globbed in order. `lexicons/` is managed by `npm run
- * seed` + `@atproto/lex` (on-network, CID-pinned). `vendored-lexicons/` holds
- * hand-copied documents that aren't resolvable on-network yet (Jetstream v2's
- * `network.bsky.jetstream.*`) — kept separate because `seed-allowlist.ts`
- * `rmSync`s `lexicons/` on every run. See `vendored-lexicons/README.md`.
+ * seed` + `@atproto/lex` (on-network, CID-pinned).
  */
-const LEXICON_DIRS = [
-  resolve(process.cwd(), "lexicons"),
-  resolve(process.cwd(), "vendored-lexicons"),
-];
+const LEXICON_DIRS = [resolve(process.cwd(), "lexicons")];
 
 /**
  * Endpoints the live network answers with `501 MethodNotImplemented`, discovered by

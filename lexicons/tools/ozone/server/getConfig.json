@@ -7,26 +7,11 @@
         "schema": {
           "type": "object",
           "properties": {
-            "pds": {
-              "ref": "#serviceConfig",
-              "type": "ref"
-            },
-            "chat": {
-              "ref": "#serviceConfig",
-              "type": "ref"
-            },
-            "viewer": {
-              "ref": "#viewerConfig",
-              "type": "ref"
-            },
-            "appview": {
-              "ref": "#serviceConfig",
-              "type": "ref"
-            },
-            "blobDivert": {
-              "ref": "#serviceConfig",
-              "type": "ref"
-            },
+            "pds": { "ref": "#serviceConfig", "type": "ref" },
+            "chat": { "ref": "#serviceConfig", "type": "ref" },
+            "viewer": { "ref": "#viewerConfig", "type": "ref" },
+            "appview": { "ref": "#serviceConfig", "type": "ref" },
+            "blobDivert": { "ref": "#serviceConfig", "type": "ref" },
             "verifierDid": {
               "type": "string",
               "format": "did",
@@ -54,12 +39,7 @@
     },
     "serviceConfig": {
       "type": "object",
-      "properties": {
-        "url": {
-          "type": "string",
-          "format": "uri"
-        }
-      }
+      "properties": { "url": { "type": "string", "format": "uri" } }
     }
   },
   "$type": "com.atproto.lexicon.schema",

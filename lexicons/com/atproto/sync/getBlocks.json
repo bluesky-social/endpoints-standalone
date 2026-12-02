@@ -4,31 +4,16 @@
     "main": {
       "type": "query",
       "errors": [
-        {
-          "name": "BlockNotFound"
-        },
-        {
-          "name": "RepoNotFound"
-        },
-        {
-          "name": "RepoTakendown"
-        },
-        {
-          "name": "RepoSuspended"
-        },
-        {
-          "name": "RepoDeactivated"
-        }
+        { "name": "BlockNotFound" },
+        { "name": "RepoNotFound" },
+        { "name": "RepoTakendown" },
+        { "name": "RepoSuspended" },
+        { "name": "RepoDeactivated" }
       ],
-      "output": {
-        "encoding": "application/vnd.ipld.car"
-      },
+      "output": { "encoding": "application/vnd.ipld.car" },
       "parameters": {
         "type": "params",
-        "required": [
-          "did",
-          "cids"
-        ],
+        "required": ["did", "cids"],
         "properties": {
           "did": {
             "type": "string",
@@ -37,10 +22,7 @@
           },
           "cids": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "cid"
-            }
+            "items": { "type": "string", "format": "cid" }
           }
         }
       },

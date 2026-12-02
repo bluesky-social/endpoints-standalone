@@ -3,15 +3,11 @@
   "defs": {
     "main": {
       "type": "procedure",
-      "input": {
-        "encoding": "video/mp4"
-      },
+      "input": { "encoding": "video/mp4" },
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "jobStatus"
-          ],
+          "required": ["jobStatus"],
           "properties": {
             "jobStatus": {
               "ref": "app.bsky.video.defs#jobStatus",

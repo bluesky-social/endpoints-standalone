@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "logs"
-          ],
+          "required": ["logs"],
           "properties": {
             "logs": {
               "type": "array",
@@ -40,14 +38,15 @@
                   "chat.bsky.convo.defs#logIncomingJoinRequest",
                   "chat.bsky.convo.defs#logApproveJoinRequest",
                   "chat.bsky.convo.defs#logRejectJoinRequest",
-                  "chat.bsky.convo.defs#logOutgoingJoinRequest"
+                  "chat.bsky.convo.defs#logOutgoingJoinRequest",
+                  "chat.bsky.convo.defs#logWithdrawIncomingJoinRequest",
+                  "chat.bsky.convo.defs#logWithdrawOutgoingJoinRequest",
+                  "chat.bsky.convo.defs#logReadJoinRequests"
                 ],
                 "type": "union"
               }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
@@ -55,11 +54,7 @@
       "parameters": {
         "type": "params",
         "required": [],
-        "properties": {
-          "cursor": {
-            "type": "string"
-          }
-        }
+        "properties": { "cursor": { "type": "string" } }
       }
     }
   },

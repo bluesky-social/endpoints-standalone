@@ -6,10 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "reasonType",
-            "subject"
-          ],
+          "required": ["reasonType", "subject"],
           "properties": {
             "reason": {
               "type": "string",
@@ -17,10 +14,7 @@
               "description": "Additional context about the content and violation.",
               "maxGraphemes": 2000
             },
-            "modTool": {
-              "ref": "#modTool",
-              "type": "ref"
-            },
+            "modTool": { "ref": "#modTool", "type": "ref" },
             "subject": {
               "refs": [
                 "com.atproto.admin.defs#repoRef",
@@ -48,9 +42,7 @@
             "createdAt"
           ],
           "properties": {
-            "id": {
-              "type": "integer"
-            },
+            "id": { "type": "integer" },
             "reason": {
               "type": "string",
               "maxLength": 20000,
@@ -63,18 +55,12 @@
               ],
               "type": "union"
             },
-            "createdAt": {
-              "type": "string",
-              "format": "datetime"
-            },
+            "createdAt": { "type": "string", "format": "datetime" },
             "reasonType": {
               "ref": "com.atproto.moderation.defs#reasonType",
               "type": "ref"
             },
-            "reportedBy": {
-              "type": "string",
-              "format": "did"
-            }
+            "reportedBy": { "type": "string", "format": "did" }
           }
         },
         "encoding": "application/json"
@@ -83,9 +69,7 @@
     },
     "modTool": {
       "type": "object",
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "properties": {
         "meta": {
           "type": "unknown",

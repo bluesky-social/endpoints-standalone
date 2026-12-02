@@ -6,25 +6,13 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "canUpload"
-          ],
+          "required": ["canUpload"],
           "properties": {
-            "error": {
-              "type": "string"
-            },
-            "message": {
-              "type": "string"
-            },
-            "canUpload": {
-              "type": "boolean"
-            },
-            "remainingDailyBytes": {
-              "type": "integer"
-            },
-            "remainingDailyVideos": {
-              "type": "integer"
-            }
+            "error": { "type": "string" },
+            "message": { "type": "string" },
+            "canUpload": { "type": "boolean" },
+            "remainingDailyBytes": { "type": "integer" },
+            "remainingDailyVideos": { "type": "integer" }
           }
         },
         "encoding": "application/json"

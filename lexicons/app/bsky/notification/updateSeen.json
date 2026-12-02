@@ -6,15 +6,8 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "seenAt"
-          ],
-          "properties": {
-            "seenAt": {
-              "type": "string",
-              "format": "datetime"
-            }
-          }
+          "required": ["seenAt"],
+          "properties": { "seenAt": { "type": "string", "format": "datetime" } }
         },
         "encoding": "application/json"
       },

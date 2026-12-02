@@ -6,13 +6,9 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "bookmarks"
-          ],
+          "required": ["bookmarks"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "bookmarks": {
               "type": "array",
               "items": {
@@ -33,9 +29,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Gets views of records bookmarked by the authenticated user. Requires authentication."

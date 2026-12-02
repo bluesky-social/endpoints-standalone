@@ -6,20 +6,13 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "lists"
-          ],
+          "required": ["lists"],
           "properties": {
             "lists": {
               "type": "array",
-              "items": {
-                "ref": "app.bsky.graph.defs#listView",
-                "type": "ref"
-              }
+              "items": { "ref": "app.bsky.graph.defs#listView", "type": "ref" }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
@@ -33,9 +26,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Get mod lists that the requesting account (actor) is blocking. Requires auth."

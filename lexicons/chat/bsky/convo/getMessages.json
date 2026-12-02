@@ -3,21 +3,13 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "InvalidConvo"
-        }
-      ],
+      "errors": [{ "name": "InvalidConvo" }],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "messages"
-          ],
+          "required": ["messages"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "messages": {
               "type": "array",
               "items": {
@@ -28,6 +20,14 @@
                 ],
                 "type": "union"
               }
+            },
+            "relatedProfiles": {
+              "type": "array",
+              "items": {
+                "ref": "chat.bsky.actor.defs#profileViewBasic",
+                "type": "ref"
+              },
+              "description": "Set of all members who authored or reacted to the returned messages. Members referred to by system messages are also included."
             }
           }
         },
@@ -35,9 +35,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "convoId"
-        ],
+        "required": ["convoId"],
         "properties": {
           "limit": {
             "type": "integer",
@@ -45,12 +43,8 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          },
-          "convoId": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" },
+          "convoId": { "type": "string" }
         }
       },
       "description": "Returns a page of messages from a conversation."

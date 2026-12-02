@@ -3,49 +3,24 @@
   "defs": {
     "repoRef": {
       "type": "object",
-      "required": [
-        "did"
-      ],
-      "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        }
-      }
+      "required": ["did"],
+      "properties": { "did": { "type": "string", "format": "did" } }
     },
     "statusAttr": {
       "type": "object",
-      "required": [
-        "applied"
-      ],
+      "required": ["applied"],
       "properties": {
-        "ref": {
-          "type": "string"
-        },
-        "applied": {
-          "type": "boolean"
-        }
+        "ref": { "type": "string" },
+        "applied": { "type": "boolean" }
       }
     },
     "accountView": {
       "type": "object",
-      "required": [
-        "did",
-        "handle",
-        "indexedAt"
-      ],
+      "required": ["did", "handle", "indexedAt"],
       "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
-        "email": {
-          "type": "string"
-        },
-        "handle": {
-          "type": "string",
-          "format": "handle"
-        },
+        "did": { "type": "string", "format": "did" },
+        "email": { "type": "string" },
+        "handle": { "type": "string", "format": "handle" },
         "invites": {
           "type": "array",
           "items": {
@@ -53,77 +28,37 @@
             "type": "ref"
           }
         },
-        "indexedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "indexedAt": { "type": "string", "format": "datetime" },
         "invitedBy": {
           "ref": "com.atproto.server.defs#inviteCode",
           "type": "ref"
         },
-        "inviteNote": {
-          "type": "string"
-        },
-        "deactivatedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "relatedRecords": {
-          "type": "array",
-          "items": {
-            "type": "unknown"
-          }
-        },
-        "invitesDisabled": {
-          "type": "boolean"
-        },
-        "emailConfirmedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "inviteNote": { "type": "string" },
+        "deactivatedAt": { "type": "string", "format": "datetime" },
+        "relatedRecords": { "type": "array", "items": { "type": "unknown" } },
+        "invitesDisabled": { "type": "boolean" },
+        "emailConfirmedAt": { "type": "string", "format": "datetime" },
         "threatSignatures": {
           "type": "array",
-          "items": {
-            "ref": "#threatSignature",
-            "type": "ref"
-          }
+          "items": { "ref": "#threatSignature", "type": "ref" }
         }
       }
     },
     "repoBlobRef": {
       "type": "object",
-      "required": [
-        "did",
-        "cid"
-      ],
+      "required": ["did", "cid"],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
-        "recordUri": {
-          "type": "string",
-          "format": "at-uri"
-        }
+        "cid": { "type": "string", "format": "cid" },
+        "did": { "type": "string", "format": "did" },
+        "recordUri": { "type": "string", "format": "at-uri" }
       }
     },
     "threatSignature": {
       "type": "object",
-      "required": [
-        "property",
-        "value"
-      ],
+      "required": ["property", "value"],
       "properties": {
-        "value": {
-          "type": "string"
-        },
-        "property": {
-          "type": "string"
-        }
+        "value": { "type": "string" },
+        "property": { "type": "string" }
       }
     }
   },

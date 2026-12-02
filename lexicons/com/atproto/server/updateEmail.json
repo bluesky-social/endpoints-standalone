@@ -6,34 +6,22 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "email"
-          ],
+          "required": ["email"],
           "properties": {
-            "email": {
-              "type": "string"
-            },
+            "email": { "type": "string" },
             "token": {
               "type": "string",
               "description": "Requires a token from com.atproto.sever.requestEmailUpdate if the account's email has been confirmed."
             },
-            "emailAuthFactor": {
-              "type": "boolean"
-            }
+            "emailAuthFactor": { "type": "boolean" }
           }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "ExpiredToken"
-        },
-        {
-          "name": "InvalidToken"
-        },
-        {
-          "name": "TokenRequired"
-        }
+        { "name": "ExpiredToken" },
+        { "name": "InvalidToken" },
+        { "name": "TokenRequired" }
       ],
       "description": "Update an account's email."
     }

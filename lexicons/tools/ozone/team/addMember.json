@@ -6,15 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "did",
-            "role"
-          ],
+          "required": ["did", "role"],
           "properties": {
-            "did": {
-              "type": "string",
-              "format": "did"
-            },
+            "did": { "type": "string", "format": "did" },
             "role": {
               "type": "string",
               "knownValues": [
@@ -35,10 +29,7 @@
         }
       ],
       "output": {
-        "schema": {
-          "ref": "tools.ozone.team.defs#member",
-          "type": "ref"
-        },
+        "schema": { "ref": "tools.ozone.team.defs#member", "type": "ref" },
         "encoding": "application/json"
       },
       "description": "Add a member to the ozone team. Requires admin role."

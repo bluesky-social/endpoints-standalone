@@ -12,11 +12,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "uri",
-            "cid",
-            "schema"
-          ],
+          "required": ["uri", "cid", "schema"],
           "properties": {
             "cid": {
               "type": "string",
@@ -39,9 +35,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "nsid"
-        ],
+        "required": ["nsid"],
         "properties": {
           "nsid": {
             "type": "string",

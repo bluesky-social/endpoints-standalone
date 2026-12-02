@@ -3,25 +3,18 @@
   "defs": {
     "host": {
       "type": "object",
-      "required": [
-        "hostname"
-      ],
+      "required": ["hostname"],
       "properties": {
         "seq": {
           "type": "integer",
           "description": "Recent repo stream event sequence number. May be delayed from actual stream processing (eg, persisted cursor not in-memory cursor)."
         },
-        "status": {
-          "ref": "com.atproto.sync.defs#hostStatus",
-          "type": "ref"
-        },
+        "status": { "ref": "com.atproto.sync.defs#hostStatus", "type": "ref" },
         "hostname": {
           "type": "string",
           "description": "hostname of server; not a URL (no scheme)"
         },
-        "accountCount": {
-          "type": "integer"
-        }
+        "accountCount": { "type": "integer" }
       }
     },
     "main": {
@@ -29,21 +22,14 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "hosts"
-          ],
+          "required": ["hosts"],
           "properties": {
             "hosts": {
               "type": "array",
-              "items": {
-                "ref": "#host",
-                "type": "ref"
-              },
+              "items": { "ref": "#host", "type": "ref" },
               "description": "Sort order is not formally specified. Recommended order is by time host was first seen by the server, with oldest first."
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
@@ -57,9 +43,7 @@
             "maximum": 1000,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Enumerates upstream hosts (eg, PDS or relay instances) that this service consumes from. Implemented by relays."

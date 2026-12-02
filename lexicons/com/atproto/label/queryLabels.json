@@ -6,19 +6,12 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "labels"
-          ],
+          "required": ["labels"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "labels": {
               "type": "array",
-              "items": {
-                "ref": "com.atproto.label.defs#label",
-                "type": "ref"
-              }
+              "items": { "ref": "com.atproto.label.defs#label", "type": "ref" }
             }
           }
         },
@@ -26,9 +19,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "uriPatterns"
-        ],
+        "required": ["uriPatterns"],
         "properties": {
           "limit": {
             "type": "integer",
@@ -36,22 +27,15 @@
             "maximum": 250,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          },
+          "cursor": { "type": "string" },
           "sources": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "did"
-            },
+            "items": { "type": "string", "format": "did" },
             "description": "Optional list of label sources (DIDs) to filter on."
           },
           "uriPatterns": {
             "type": "array",
-            "items": {
-              "type": "string"
-            },
+            "items": { "type": "string" },
             "description": "List of AT URI patterns to match (boolean 'OR'). Each may be a prefix (ending with '*'; will match inclusive of the string leading to '*'), or a full URI."
           }
         }

@@ -6,36 +6,24 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "keys",
-            "scope"
-          ],
+          "required": ["keys", "scope"],
           "properties": {
             "keys": {
               "type": "array",
-              "items": {
-                "type": "string",
-                "format": "nsid"
-              },
+              "items": { "type": "string", "format": "nsid" },
               "maxLength": 200,
               "minLength": 1
             },
             "scope": {
               "type": "string",
-              "knownValues": [
-                "instance",
-                "personal"
-              ]
+              "knownValues": ["instance", "personal"]
             }
           }
         },
         "encoding": "application/json"
       },
       "output": {
-        "schema": {
-          "type": "object",
-          "properties": {}
-        },
+        "schema": { "type": "object", "properties": {} },
         "encoding": "application/json"
       },
       "description": "Delete settings by key"
