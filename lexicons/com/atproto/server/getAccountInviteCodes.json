@@ -3,17 +3,11 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "DuplicateCreate"
-        }
-      ],
+      "errors": [{ "name": "DuplicateCreate" }],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "codes"
-          ],
+          "required": ["codes"],
           "properties": {
             "codes": {
               "type": "array",
@@ -29,10 +23,7 @@
       "parameters": {
         "type": "params",
         "properties": {
-          "includeUsed": {
-            "type": "boolean",
-            "default": true
-          },
+          "includeUsed": { "type": "boolean", "default": true },
           "createAvailable": {
             "type": "boolean",
             "default": true,

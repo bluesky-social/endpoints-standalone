@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "feeds"
-          ],
+          "required": ["feeds"],
           "properties": {
             "feeds": {
               "type": "array",
@@ -23,16 +21,11 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "feeds"
-        ],
+        "required": ["feeds"],
         "properties": {
           "feeds": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "at-uri"
-            }
+            "items": { "type": "string", "format": "at-uri" }
           }
         }
       },

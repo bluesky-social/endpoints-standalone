@@ -3,11 +3,7 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "RepoNotFound"
-        }
-      ],
+      "errors": [{ "name": "RepoNotFound" }],
       "output": {
         "schema": {
           "ref": "tools.ozone.moderation.defs#repoViewDetail",
@@ -17,15 +13,8 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "did"
-        ],
-        "properties": {
-          "did": {
-            "type": "string",
-            "format": "did"
-          }
-        }
+        "required": ["did"],
+        "properties": { "did": { "type": "string", "format": "did" } }
       },
       "description": "Get details about a repository."
     }

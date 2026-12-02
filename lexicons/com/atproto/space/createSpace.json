@@ -1,0 +1,47 @@
+{
+  "id": "com.atproto.space.createSpace",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": ["spaceType", "policy"],
+          "properties": {
+            "skey": {
+              "type": "string",
+              "format": "record-key",
+              "description": "Space key. Generated as a TID if not provided."
+            },
+            "policy": {
+              "refs": [
+                "com.atproto.personalspace.policy",
+                "com.atproto.memberspace.policy",
+                "com.atproto.managedspace.policy"
+              ],
+              "type": "union",
+              "description": "PDSes must support all of the listed policies. Other space hosts may support only some of them, and any host may support policies beyond those listed."
+            },
+            "spaceType": { "type": "string", "format": "nsid" }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        { "name": "SpaceAlreadyExists" },
+        { "name": "UnsupportedPolicy" }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": ["space"],
+          "properties": { "space": { "type": "string", "format": "space-ref" } }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Create a new space, with the authenticated account as its authority. Requires auth, implemented by PDS."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

@@ -18,34 +18,15 @@
             "importedBlobs"
           ],
           "properties": {
-            "repoRev": {
-              "type": "string"
-            },
-            "validDid": {
-              "type": "boolean"
-            },
-            "activated": {
-              "type": "boolean"
-            },
-            "repoBlocks": {
-              "type": "integer"
-            },
-            "repoCommit": {
-              "type": "string",
-              "format": "cid"
-            },
-            "expectedBlobs": {
-              "type": "integer"
-            },
-            "importedBlobs": {
-              "type": "integer"
-            },
-            "indexedRecords": {
-              "type": "integer"
-            },
-            "privateStateValues": {
-              "type": "integer"
-            }
+            "repoRev": { "type": "string" },
+            "validDid": { "type": "boolean" },
+            "activated": { "type": "boolean" },
+            "repoBlocks": { "type": "integer" },
+            "repoCommit": { "type": "string", "format": "cid" },
+            "expectedBlobs": { "type": "integer" },
+            "importedBlobs": { "type": "integer" },
+            "indexedRecords": { "type": "integer" },
+            "privateStateValues": { "type": "integer" }
           }
         },
         "encoding": "application/json"

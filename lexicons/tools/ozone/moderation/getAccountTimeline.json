@@ -3,24 +3,15 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "RepoNotFound"
-        }
-      ],
+      "errors": [{ "name": "RepoNotFound" }],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "timeline"
-          ],
+          "required": ["timeline"],
           "properties": {
             "timeline": {
               "type": "array",
-              "items": {
-                "ref": "#timelineItem",
-                "type": "ref"
-              }
+              "items": { "ref": "#timelineItem", "type": "ref" }
             }
           }
         },
@@ -28,48 +19,27 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "did"
-        ],
-        "properties": {
-          "did": {
-            "type": "string",
-            "format": "did"
-          }
-        }
+        "required": ["did"],
+        "properties": { "did": { "type": "string", "format": "did" } }
       },
       "description": "Get timeline of all available events of an account. This includes moderation events, account history and did history."
     },
     "timelineItem": {
       "type": "object",
-      "required": [
-        "day",
-        "summary"
-      ],
+      "required": ["day", "summary"],
       "properties": {
-        "day": {
-          "type": "string"
-        },
+        "day": { "type": "string" },
         "summary": {
           "type": "array",
-          "items": {
-            "ref": "#timelineItemSummary",
-            "type": "ref"
-          }
+          "items": { "ref": "#timelineItemSummary", "type": "ref" }
         }
       }
     },
     "timelineItemSummary": {
       "type": "object",
-      "required": [
-        "eventSubjectType",
-        "eventType",
-        "count"
-      ],
+      "required": ["eventSubjectType", "eventType", "count"],
       "properties": {
-        "count": {
-          "type": "integer"
-        },
+        "count": { "type": "integer" },
         "eventType": {
           "type": "string",
           "knownValues": [
@@ -108,11 +78,7 @@
         },
         "eventSubjectType": {
           "type": "string",
-          "knownValues": [
-            "account",
-            "record",
-            "chat"
-          ]
+          "knownValues": ["account", "record", "chat"]
         }
       }
     }

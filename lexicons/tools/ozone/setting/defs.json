@@ -12,36 +12,13 @@
         "lastUpdatedBy"
       ],
       "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
-        "key": {
-          "type": "string",
-          "format": "nsid"
-        },
-        "scope": {
-          "type": "string",
-          "knownValues": [
-            "instance",
-            "personal"
-          ]
-        },
-        "value": {
-          "type": "unknown"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "createdBy": {
-          "type": "string",
-          "format": "did"
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "did": { "type": "string", "format": "did" },
+        "key": { "type": "string", "format": "nsid" },
+        "scope": { "type": "string", "knownValues": ["instance", "personal"] },
+        "value": { "type": "unknown" },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "createdBy": { "type": "string", "format": "did" },
+        "updatedAt": { "type": "string", "format": "datetime" },
         "description": {
           "type": "string",
           "maxLength": 10240,
@@ -56,10 +33,7 @@
             "tools.ozone.team.defs#roleVerifier"
           ]
         },
-        "lastUpdatedBy": {
-          "type": "string",
-          "format": "did"
-        }
+        "lastUpdatedBy": { "type": "string", "format": "did" }
       }
     }
   },

@@ -6,39 +6,19 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "day",
-            "month",
-            "all"
-          ],
+          "required": ["day", "month", "all"],
           "properties": {
-            "all": {
-              "ref": "#metadata",
-              "type": "ref"
-            },
-            "day": {
-              "ref": "#metadata",
-              "type": "ref"
-            },
-            "month": {
-              "ref": "#metadata",
-              "type": "ref"
-            }
+            "all": { "ref": "#metadata", "type": "ref" },
+            "day": { "ref": "#metadata", "type": "ref" },
+            "month": { "ref": "#metadata", "type": "ref" }
           }
         },
         "encoding": "application/json"
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "actor"
-        ],
-        "properties": {
-          "actor": {
-            "type": "string",
-            "format": "did"
-          }
-        }
+        "required": ["actor"],
+        "properties": { "actor": { "type": "string", "format": "did" } }
       }
     },
     "metadata": {
@@ -50,18 +30,10 @@
         "convosStarted"
       ],
       "properties": {
-        "convos": {
-          "type": "integer"
-        },
-        "messagesSent": {
-          "type": "integer"
-        },
-        "convosStarted": {
-          "type": "integer"
-        },
-        "messagesReceived": {
-          "type": "integer"
-        }
+        "convos": { "type": "integer" },
+        "messagesSent": { "type": "integer" },
+        "convosStarted": { "type": "integer" },
+        "messagesReceived": { "type": "integer" }
       }
     }
   },

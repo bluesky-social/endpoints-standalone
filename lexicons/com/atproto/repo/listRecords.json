@@ -6,19 +6,12 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "records"
-          ],
+          "required": ["records"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "records": {
               "type": "array",
-              "items": {
-                "ref": "#record",
-                "type": "ref"
-              }
+              "items": { "ref": "#record", "type": "ref" }
             }
           }
         },
@@ -26,10 +19,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "repo",
-          "collection"
-        ],
+        "required": ["repo", "collection"],
         "properties": {
           "repo": {
             "type": "string",
@@ -43,9 +33,7 @@
             "minimum": 1,
             "description": "The number of records to return."
           },
-          "cursor": {
-            "type": "string"
-          },
+          "cursor": { "type": "string" },
           "reverse": {
             "type": "boolean",
             "description": "Flag to reverse the order of the returned records."
@@ -61,23 +49,11 @@
     },
     "record": {
       "type": "object",
-      "required": [
-        "uri",
-        "cid",
-        "value"
-      ],
+      "required": ["uri", "cid", "value"],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "uri": {
-          "type": "string",
-          "format": "at-uri"
-        },
-        "value": {
-          "type": "unknown"
-        }
+        "cid": { "type": "string", "format": "cid" },
+        "uri": { "type": "string", "format": "at-uri" },
+        "value": { "type": "unknown" }
       }
     }
   },

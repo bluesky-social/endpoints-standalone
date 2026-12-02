@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "feeds"
-          ],
+          "required": ["feeds"],
           "properties": {
             "feeds": {
               "type": "array",
@@ -17,32 +15,23 @@
                 "type": "ref"
               }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "actor"
-        ],
+        "required": ["actor"],
         "properties": {
-          "actor": {
-            "type": "string",
-            "format": "at-identifier"
-          },
+          "actor": { "type": "string", "format": "at-identifier" },
           "limit": {
             "type": "integer",
             "default": 50,
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Get a list of feeds (feed generator records) created by the actor (in the actor's repo)."

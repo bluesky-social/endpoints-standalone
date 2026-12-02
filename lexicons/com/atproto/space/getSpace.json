@@ -1,0 +1,36 @@
+{
+  "id": "com.atproto.space.getSpace",
+  "defs": {
+    "main": {
+      "type": "query",
+      "errors": [{ "name": "SpaceNotFound" }, { "name": "NotAuthorized" }],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": ["space", "policy"],
+          "properties": {
+            "space": { "type": "string", "format": "space-ref" },
+            "policy": {
+              "refs": [
+                "com.atproto.personalspace.policy",
+                "com.atproto.memberspace.policy",
+                "com.atproto.managedspace.policy"
+              ],
+              "type": "union",
+              "description": "PDSes must support all of the listed policies. Other space hosts may support only some of them, and any host may support policies beyond those listed."
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "parameters": {
+        "type": "params",
+        "required": ["space"],
+        "properties": { "space": { "type": "string", "format": "space-ref" } }
+      },
+      "description": "Get a space and its policy. Requires auth as the space authority, implemented by PDS."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

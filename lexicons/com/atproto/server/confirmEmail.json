@@ -6,34 +6,19 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "email",
-            "token"
-          ],
+          "required": ["email", "token"],
           "properties": {
-            "email": {
-              "type": "string"
-            },
-            "token": {
-              "type": "string"
-            }
+            "email": { "type": "string" },
+            "token": { "type": "string" }
           }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "AccountNotFound"
-        },
-        {
-          "name": "ExpiredToken"
-        },
-        {
-          "name": "InvalidToken"
-        },
-        {
-          "name": "InvalidEmail"
-        }
+        { "name": "AccountNotFound" },
+        { "name": "ExpiredToken" },
+        { "name": "InvalidToken" },
+        { "name": "InvalidEmail" }
       ],
       "description": "Confirm an email using a token from com.atproto.server.requestEmailConfirmation."
     }

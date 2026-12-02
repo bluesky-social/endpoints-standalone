@@ -6,22 +6,12 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "convoId"
-          ],
-          "properties": {
-            "convoId": {
-              "type": "string"
-            }
-          }
+          "required": ["convoId"],
+          "properties": { "convoId": { "type": "string" } }
         },
         "encoding": "application/json"
       },
-      "errors": [
-        {
-          "name": "InvalidConvo"
-        }
-      ],
+      "errors": [{ "name": "InvalidConvo" }],
       "output": {
         "schema": {
           "type": "object",

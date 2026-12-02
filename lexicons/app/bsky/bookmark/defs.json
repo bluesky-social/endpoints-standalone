@@ -3,9 +3,7 @@
   "defs": {
     "bookmark": {
       "type": "object",
-      "required": [
-        "subject"
-      ],
+      "required": ["subject"],
       "properties": {
         "subject": {
           "ref": "com.atproto.repo.strongRef",
@@ -17,10 +15,7 @@
     },
     "bookmarkView": {
       "type": "object",
-      "required": [
-        "subject",
-        "item"
-      ],
+      "required": ["subject", "item"],
       "properties": {
         "item": {
           "refs": [
@@ -35,10 +30,7 @@
           "type": "ref",
           "description": "A strong ref to the bookmarked record."
         },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        }
+        "createdAt": { "type": "string", "format": "datetime" }
       }
     }
   },

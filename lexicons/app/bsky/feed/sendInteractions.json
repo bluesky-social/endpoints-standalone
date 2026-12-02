@@ -6,14 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "interactions"
-          ],
+          "required": ["interactions"],
           "properties": {
-            "feed": {
-              "type": "string",
-              "format": "at-uri"
-            },
+            "feed": { "type": "string", "format": "at-uri" },
             "interactions": {
               "type": "array",
               "items": {
@@ -26,10 +21,7 @@
         "encoding": "application/json"
       },
       "output": {
-        "schema": {
-          "type": "object",
-          "properties": {}
-        },
+        "schema": { "type": "object", "properties": {} },
         "encoding": "application/json"
       },
       "description": "Send information about interactions with feed items back to the feed generator that served them."

@@ -6,38 +6,22 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "uri",
-            "posts"
-          ],
+          "required": ["uri", "posts"],
           "properties": {
-            "cid": {
-              "type": "string",
-              "format": "cid"
-            },
-            "uri": {
-              "type": "string",
-              "format": "at-uri"
-            },
+            "cid": { "type": "string", "format": "cid" },
+            "uri": { "type": "string", "format": "at-uri" },
             "posts": {
               "type": "array",
-              "items": {
-                "ref": "app.bsky.feed.defs#postView",
-                "type": "ref"
-              }
+              "items": { "ref": "app.bsky.feed.defs#postView", "type": "ref" }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "uri"
-        ],
+        "required": ["uri"],
         "properties": {
           "cid": {
             "type": "string",
@@ -49,15 +33,18 @@
             "format": "at-uri",
             "description": "Reference (AT-URI) of post record"
           },
+          "sort": {
+            "type": "string",
+            "description": "Ordering of results. 'latest' (default when unset) is newest first; 'top' orders quotes by their like count.",
+            "knownValues": ["latest", "top"]
+          },
           "limit": {
             "type": "integer",
             "default": 50,
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Get a list of quotes for a given post."

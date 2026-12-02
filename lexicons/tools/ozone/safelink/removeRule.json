@@ -6,14 +6,17 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "url",
-            "pattern"
-          ],
+          "required": ["url", "pattern"],
           "properties": {
             "url": {
               "type": "string",
               "description": "The URL or domain to remove the rule for"
+            },
+            "source": {
+              "type": "string",
+              "default": "ozone/default",
+              "maxLength": 128,
+              "description": "Source of the rule to remove"
             },
             "comment": {
               "type": "string",
@@ -39,10 +42,7 @@
         }
       ],
       "output": {
-        "schema": {
-          "ref": "tools.ozone.safelink.defs#event",
-          "type": "ref"
-        },
+        "schema": { "ref": "tools.ozone.safelink.defs#event", "type": "ref" },
         "encoding": "application/json"
       },
       "description": "Remove an existing URL safety rule"

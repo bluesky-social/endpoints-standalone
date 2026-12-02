@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "subjects"
-          ],
+          "required": ["subjects"],
           "properties": {
             "comment": {
               "type": "string",
@@ -16,10 +14,7 @@
             },
             "subjects": {
               "type": "array",
-              "items": {
-                "type": "string",
-                "format": "did"
-              },
+              "items": { "type": "string", "format": "did" },
               "maxLength": 100,
               "description": "Array of DID subjects to cancel scheduled actions for"
             }
@@ -28,54 +23,32 @@
         "encoding": "application/json"
       },
       "output": {
-        "schema": {
-          "ref": "#cancellationResults",
-          "type": "ref"
-        },
+        "schema": { "ref": "#cancellationResults", "type": "ref" },
         "encoding": "application/json"
       },
       "description": "Cancel all pending scheduled moderation actions for specified subjects"
     },
     "failedCancellation": {
       "type": "object",
-      "required": [
-        "did",
-        "error"
-      ],
+      "required": ["did", "error"],
       "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
-        "error": {
-          "type": "string"
-        },
-        "errorCode": {
-          "type": "string"
-        }
+        "did": { "type": "string", "format": "did" },
+        "error": { "type": "string" },
+        "errorCode": { "type": "string" }
       }
     },
     "cancellationResults": {
       "type": "object",
-      "required": [
-        "succeeded",
-        "failed"
-      ],
+      "required": ["succeeded", "failed"],
       "properties": {
         "failed": {
           "type": "array",
-          "items": {
-            "ref": "#failedCancellation",
-            "type": "ref"
-          },
+          "items": { "ref": "#failedCancellation", "type": "ref" },
           "description": "DIDs for which cancellation failed with error details"
         },
         "succeeded": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "format": "did"
-          },
+          "items": { "type": "string", "format": "did" },
           "description": "DIDs for which all pending scheduled actions were successfully cancelled"
         }
       }

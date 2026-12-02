@@ -6,12 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "url",
-            "pattern",
-            "action",
-            "reason"
-          ],
+          "required": ["url", "pattern", "action", "reason"],
           "properties": {
             "url": {
               "type": "string",
@@ -24,6 +19,12 @@
             "reason": {
               "ref": "tools.ozone.safelink.defs#reasonType",
               "type": "ref"
+            },
+            "source": {
+              "type": "string",
+              "default": "ozone/default",
+              "maxLength": 128,
+              "description": "Source of the rule"
             },
             "comment": {
               "type": "string",
@@ -43,20 +44,18 @@
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "InvalidUrl",
-          "description": "The provided URL is invalid"
-        },
+        { "name": "InvalidUrl", "description": "The provided URL is invalid" },
         {
           "name": "RuleAlreadyExists",
           "description": "A rule for this URL/domain already exists"
+        },
+        {
+          "name": "RuleSourceConflict",
+          "description": "A rule for this URL/domain is owned by another source"
         }
       ],
       "output": {
-        "schema": {
-          "ref": "tools.ozone.safelink.defs#event",
-          "type": "ref"
-        },
+        "schema": { "ref": "tools.ozone.safelink.defs#event", "type": "ref" },
         "encoding": "application/json"
       },
       "description": "Add a new URL safety rule"

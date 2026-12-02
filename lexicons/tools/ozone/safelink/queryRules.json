@@ -9,9 +9,7 @@
           "properties": {
             "urls": {
               "type": "array",
-              "items": {
-                "type": "string"
-              },
+              "items": { "type": "string" },
               "description": "Filter by specific URLs or domains"
             },
             "limit": {
@@ -29,11 +27,14 @@
               "type": "string",
               "description": "Filter by reason type"
             },
+            "source": {
+              "type": "string",
+              "maxLength": 128,
+              "description": "Filter by exact rule source. Omit to include all sources."
+            },
             "actions": {
               "type": "array",
-              "items": {
-                "type": "string"
-              },
+              "items": { "type": "string" },
               "description": "Filter by action types"
             },
             "createdBy": {
@@ -49,10 +50,7 @@
               "type": "string",
               "default": "desc",
               "description": "Sort direction",
-              "knownValues": [
-                "asc",
-                "desc"
-              ]
+              "knownValues": ["asc", "desc"]
             }
           }
         },
@@ -61,9 +59,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "rules"
-          ],
+          "required": ["rules"],
           "properties": {
             "rules": {
               "type": "array",

@@ -6,13 +6,9 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "options"
-          ],
+          "required": ["options"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "options": {
               "type": "array",
               "items": {
@@ -29,10 +25,7 @@
         "properties": {
           "keys": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "nsid"
-            },
+            "items": { "type": "string", "format": "nsid" },
             "maxLength": 100,
             "description": "Filter for only the specified keys. Ignored if prefix is provided"
           },
@@ -45,18 +38,10 @@
           "scope": {
             "type": "string",
             "default": "instance",
-            "knownValues": [
-              "instance",
-              "personal"
-            ]
+            "knownValues": ["instance", "personal"]
           },
-          "cursor": {
-            "type": "string"
-          },
-          "prefix": {
-            "type": "string",
-            "description": "Filter keys by prefix"
-          }
+          "cursor": { "type": "string" },
+          "prefix": { "type": "string", "description": "Filter keys by prefix" }
         }
       },
       "description": "List settings with optional filtering"

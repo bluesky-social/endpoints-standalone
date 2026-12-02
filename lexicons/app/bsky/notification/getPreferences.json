@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "preferences"
-          ],
+          "required": ["preferences"],
           "properties": {
             "preferences": {
               "ref": "app.bsky.notification.defs#preferences",
@@ -18,10 +16,7 @@
         },
         "encoding": "application/json"
       },
-      "parameters": {
-        "type": "params",
-        "properties": {}
-      },
+      "parameters": { "type": "params", "properties": {} },
       "description": "Get notification-related preferences for an account. Requires auth."
     }
   },

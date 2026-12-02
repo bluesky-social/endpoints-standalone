@@ -6,11 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "email",
-            "language",
-            "countryCode"
-          ],
+          "required": ["email", "language", "countryCode"],
           "properties": {
             "email": {
               "type": "string",
@@ -33,24 +29,13 @@
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "InvalidEmail"
-        },
-        {
-          "name": "DidTooLong"
-        },
-        {
-          "name": "InvalidInitiation"
-        },
-        {
-          "name": "RegionNotSupported"
-        }
+        { "name": "InvalidEmail" },
+        { "name": "DidTooLong" },
+        { "name": "InvalidInitiation" },
+        { "name": "RegionNotSupported" }
       ],
       "output": {
-        "schema": {
-          "ref": "app.bsky.ageassurance.defs#state",
-          "type": "ref"
-        },
+        "schema": { "ref": "app.bsky.ageassurance.defs#state", "type": "ref" },
         "encoding": "application/json"
       },
       "description": "Initiate Age Assurance for an account."

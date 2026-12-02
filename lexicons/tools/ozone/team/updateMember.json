@@ -6,14 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "did"
-          ],
+          "required": ["did"],
           "properties": {
-            "did": {
-              "type": "string",
-              "format": "did"
-            },
+            "did": { "type": "string", "format": "did" },
             "role": {
               "type": "string",
               "knownValues": [
@@ -23,9 +18,7 @@
                 "tools.ozone.team.defs#roleTriage"
               ]
             },
-            "disabled": {
-              "type": "boolean"
-            }
+            "disabled": { "type": "boolean" }
           }
         },
         "encoding": "application/json"
@@ -37,10 +30,7 @@
         }
       ],
       "output": {
-        "schema": {
-          "ref": "tools.ozone.team.defs#member",
-          "type": "ref"
-        },
+        "schema": { "ref": "tools.ozone.team.defs#member", "type": "ref" },
         "encoding": "application/json"
       },
       "description": "Update a member in the ozone service. Requires admin role."

@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "views"
-          ],
+          "required": ["views"],
           "properties": {
             "views": {
               "type": "array",
@@ -26,21 +24,13 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "dids"
-        ],
+        "required": ["dids"],
         "properties": {
           "dids": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "did"
-            }
+            "items": { "type": "string", "format": "did" }
           },
-          "detailed": {
-            "type": "boolean",
-            "default": false
-          }
+          "detailed": { "type": "boolean", "default": false }
         }
       },
       "description": "Get information about a list of labeler services."

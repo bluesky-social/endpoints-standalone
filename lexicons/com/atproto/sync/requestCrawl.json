@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "hostname"
-          ],
+          "required": ["hostname"],
           "properties": {
             "hostname": {
               "type": "string",
@@ -18,11 +16,7 @@
         },
         "encoding": "application/json"
       },
-      "errors": [
-        {
-          "name": "HostBanned"
-        }
-      ],
+      "errors": [{ "name": "HostBanned" }],
       "description": "Request a service to persistently crawl hosted repos. Expected use is new PDS instances declaring their existence to Relays. Does not require auth."
     }
   },

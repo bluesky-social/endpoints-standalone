@@ -6,19 +6,12 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "drafts"
-          ],
+          "required": ["drafts"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "drafts": {
               "type": "array",
-              "items": {
-                "ref": "app.bsky.draft.defs#draftView",
-                "type": "ref"
-              }
+              "items": { "ref": "app.bsky.draft.defs#draftView", "type": "ref" }
             }
           }
         },
@@ -33,9 +26,7 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" }
         }
       },
       "description": "Gets views of user drafts. Requires authentication."

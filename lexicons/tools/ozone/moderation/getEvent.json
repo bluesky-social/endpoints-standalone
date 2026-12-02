@@ -12,14 +12,8 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "id"
-        ],
-        "properties": {
-          "id": {
-            "type": "integer"
-          }
-        }
+        "required": ["id"],
+        "properties": { "id": { "type": "integer" } }
       },
       "description": "Get details about a moderation event."
     }

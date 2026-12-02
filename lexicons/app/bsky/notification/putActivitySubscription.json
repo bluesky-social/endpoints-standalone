@@ -6,15 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "subject",
-            "activitySubscription"
-          ],
+          "required": ["subject", "activitySubscription"],
           "properties": {
-            "subject": {
-              "type": "string",
-              "format": "did"
-            },
+            "subject": { "type": "string", "format": "did" },
             "activitySubscription": {
               "ref": "app.bsky.notification.defs#activitySubscription",
               "type": "ref"
@@ -26,14 +20,9 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "subject"
-          ],
+          "required": ["subject"],
           "properties": {
-            "subject": {
-              "type": "string",
-              "format": "did"
-            },
+            "subject": { "type": "string", "format": "did" },
             "activitySubscription": {
               "ref": "app.bsky.notification.defs#activitySubscription",
               "type": "ref"

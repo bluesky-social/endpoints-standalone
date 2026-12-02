@@ -6,14 +6,8 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "tokenRequired"
-          ],
-          "properties": {
-            "tokenRequired": {
-              "type": "boolean"
-            }
-          }
+          "required": ["tokenRequired"],
+          "properties": { "tokenRequired": { "type": "boolean" } }
         },
         "encoding": "application/json"
       },

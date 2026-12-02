@@ -3,19 +3,10 @@
   "defs": {
     "commitMeta": {
       "type": "object",
-      "required": [
-        "cid",
-        "rev"
-      ],
+      "required": ["cid", "rev"],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "rev": {
-          "type": "string",
-          "format": "tid"
-        }
+        "cid": { "type": "string", "format": "cid" },
+        "rev": { "type": "string", "format": "tid" }
       }
     }
   },

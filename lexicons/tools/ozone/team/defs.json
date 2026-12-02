@@ -3,15 +3,9 @@
   "defs": {
     "member": {
       "type": "object",
-      "required": [
-        "did",
-        "role"
-      ],
+      "required": ["did", "role"],
       "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
+        "did": { "type": "string", "format": "did" },
         "role": {
           "type": "string",
           "knownValues": [
@@ -25,20 +19,10 @@
           "ref": "app.bsky.actor.defs#profileViewDetailed",
           "type": "ref"
         },
-        "disabled": {
-          "type": "boolean"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "lastUpdatedBy": {
-          "type": "string"
-        }
+        "disabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "updatedAt": { "type": "string", "format": "datetime" },
+        "lastUpdatedBy": { "type": "string" }
       }
     },
     "roleAdmin": {

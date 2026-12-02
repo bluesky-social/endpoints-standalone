@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "uris"
-          ],
+          "required": ["uris"],
           "properties": {
             "uris": {
               "type": "array",
@@ -32,25 +30,16 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "revokedVerifications",
-            "failedRevocations"
-          ],
+          "required": ["revokedVerifications", "failedRevocations"],
           "properties": {
             "failedRevocations": {
               "type": "array",
-              "items": {
-                "ref": "#revokeError",
-                "type": "ref"
-              },
+              "items": { "ref": "#revokeError", "type": "ref" },
               "description": "List of verification uris that couldn't be revoked, including failure reasons"
             },
             "revokedVerifications": {
               "type": "array",
-              "items": {
-                "type": "string",
-                "format": "at-uri"
-              },
+              "items": { "type": "string", "format": "at-uri" },
               "description": "List of verification uris successfully revoked"
             }
           }
@@ -61,10 +50,7 @@
     },
     "revokeError": {
       "type": "object",
-      "required": [
-        "uri",
-        "error"
-      ],
+      "required": ["uri", "error"],
       "properties": {
         "uri": {
           "type": "string",

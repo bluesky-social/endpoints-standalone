@@ -69,14 +69,8 @@
           "type": "string",
           "description": "Describes the reason for revocation, also indicating that the verification is no longer valid."
         },
-        "issuerProfile": {
-          "refs": [],
-          "type": "union"
-        },
-        "subjectProfile": {
-          "refs": [],
-          "type": "union"
-        }
+        "issuerProfile": { "refs": [], "type": "union" },
+        "subjectProfile": { "refs": [], "type": "union" }
       },
       "description": "Verification data for the associated subject."
     }

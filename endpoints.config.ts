@@ -20,9 +20,7 @@ export const INCLUDE_PREFIXES: string[] = [
   "com.atproto.",
   "chat.bsky.",
   "tools.ozone.",
-  // Jetstream v2 archive/backfill XRPC. NOT enumerated by `npm run seed` — these
-  // lexicons aren't published on-network yet, so they're hand-vendored under
-  // `vendored-lexicons/` (see that dir's README for the "fetch on-network" TODO).
+  // Jetstream v2 archive/backfill XRPC (published by the app.bsky authority below).
   // The live websocket stream has no lexicon; see JETSTREAM_WEBSOCKET_PATHS in
   // build-openapi.ts.
   "network.bsky.jetstream.",
@@ -42,7 +40,18 @@ export const SCHEMA_AUTHORITIES: string[] = [
 ];
 
 /** Exact NSIDs to drop even though they are query/procedure endpoints. */
-export const EXCLUDE: string[] = [];
+export const EXCLUDE: string[] = [
+  // Jetstream operator-only: registered only when the server runs with an import
+  // manager, and bearer-gated (`getImportStatus` returns `401 AuthRequired` on
+  // jetstream.us-west.bsky.network). Not public API surface.
+  "network.bsky.jetstream.importTimestamps",
+  "network.bsky.jetstream.getImportStatus",
+  // Serves the dictionary for the `zstdDictionary=<id>` option of the
+  // `subscribeEvents` wire, which has no card (subscriptions aren't converted), so
+  // it would have no documented consumer. The documented `/subscribe` stream's
+  // `compress=true` uses a different, embedded dictionary.
+  "network.bsky.jetstream.getZstdDictionary",
+];
 
 /**
  * Live-implementation boundary (`scripts/probe-implemented.ts` → `npm run probe`).
@@ -155,8 +164,8 @@ export const VIEWS: View[] = [
   { slug: "bluesky-app", title: "Bluesky App", prefixes: ["app.bsky.", "com.atproto."] },
   { slug: "bluesky-dms", title: "Bluesky DMs", prefixes: ["chat.bsky."] },
   { slug: "ozone-moderation", title: "Ozone Moderation", prefixes: ["tools.ozone."] },
-  // Jetstream v2: the archive/backfill XRPC methods (network.bsky.jetstream.*,
-  // vendored) plus the hand-authored websocket cards injected in build-openapi.ts.
+  // Jetstream v2: the archive/backfill XRPC methods (network.bsky.jetstream.*)
+  // plus the hand-authored websocket cards injected in build-openapi.ts.
   { slug: "jetstream", title: "Jetstream API", prefixes: ["network.bsky.jetstream."] },
 ];
 

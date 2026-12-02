@@ -3,25 +3,17 @@
   "defs": {
     "draft": {
       "type": "object",
-      "required": [
-        "posts"
-      ],
+      "required": ["posts"],
       "properties": {
         "langs": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "format": "language"
-          },
+          "items": { "type": "string", "format": "language" },
           "maxLength": 3,
           "description": "Indicates human language of posts primary text content."
         },
         "posts": {
           "type": "array",
-          "items": {
-            "ref": "#draftPost",
-            "type": "ref"
-          },
+          "items": { "ref": "#draftPost", "type": "ref" },
           "maxLength": 100,
           "minLength": 1,
           "description": "Array of draft posts that compose this draft."
@@ -53,9 +45,7 @@
         "postgateEmbeddingRules": {
           "type": "array",
           "items": {
-            "refs": [
-              "app.bsky.feed.postgate#disableRule"
-            ],
+            "refs": ["app.bsky.feed.postgate#disableRule"],
             "type": "union"
           },
           "maxLength": 5,
@@ -66,9 +56,7 @@
     },
     "draftPost": {
       "type": "object",
-      "required": [
-        "text"
-      ],
+      "required": ["text"],
       "properties": {
         "text": {
           "type": "string",
@@ -77,42 +65,29 @@
           "maxGraphemes": 1000
         },
         "labels": {
-          "refs": [
-            "com.atproto.label.defs#selfLabels"
-          ],
+          "refs": ["com.atproto.label.defs#selfLabels"],
           "type": "union",
           "description": "Self-label values for this post. Effectively content warnings."
         },
         "embedImages": {
           "type": "array",
-          "items": {
-            "ref": "#draftEmbedImage",
-            "type": "ref"
-          },
+          "items": { "ref": "#draftEmbedImage", "type": "ref" },
           "maxLength": 4
         },
         "embedVideos": {
           "type": "array",
-          "items": {
-            "ref": "#draftEmbedVideo",
-            "type": "ref"
-          },
+          "items": { "ref": "#draftEmbedVideo", "type": "ref" },
           "maxLength": 1
         },
+        "embedGallery": { "ref": "#draftEmbedGallery", "type": "ref" },
         "embedRecords": {
           "type": "array",
-          "items": {
-            "ref": "#draftEmbedRecord",
-            "type": "ref"
-          },
+          "items": { "ref": "#draftEmbedRecord", "type": "ref" },
           "maxLength": 1
         },
         "embedExternals": {
           "type": "array",
-          "items": {
-            "ref": "#draftEmbedExternal",
-            "type": "ref"
-          },
+          "items": { "ref": "#draftEmbedExternal", "type": "ref" },
           "maxLength": 1
         }
       },
@@ -120,22 +95,14 @@
     },
     "draftView": {
       "type": "object",
-      "required": [
-        "id",
-        "draft",
-        "createdAt",
-        "updatedAt"
-      ],
+      "required": ["id", "draft", "createdAt", "updatedAt"],
       "properties": {
         "id": {
           "type": "string",
           "format": "tid",
           "description": "A TID to be used as a draft identifier."
         },
-        "draft": {
-          "ref": "#draft",
-          "type": "ref"
-        },
+        "draft": { "ref": "#draft", "type": "ref" },
         "createdAt": {
           "type": "string",
           "format": "datetime",
@@ -151,109 +118,68 @@
     },
     "draftWithId": {
       "type": "object",
-      "required": [
-        "id",
-        "draft"
-      ],
+      "required": ["id", "draft"],
       "properties": {
         "id": {
           "type": "string",
           "format": "tid",
           "description": "A TID to be used as a draft identifier."
         },
-        "draft": {
-          "ref": "#draft",
-          "type": "ref"
-        }
+        "draft": { "ref": "#draft", "type": "ref" }
       },
       "description": "A draft with an identifier, used to store drafts in private storage (stash)."
     },
     "draftEmbedImage": {
       "type": "object",
-      "required": [
-        "localRef"
-      ],
+      "required": ["localRef"],
       "properties": {
-        "alt": {
-          "type": "string",
-          "maxGraphemes": 2000
-        },
-        "localRef": {
-          "ref": "#draftEmbedLocalRef",
-          "type": "ref"
-        }
+        "alt": { "type": "string", "maxGraphemes": 2000 },
+        "localRef": { "ref": "#draftEmbedLocalRef", "type": "ref" }
       }
     },
     "draftEmbedVideo": {
       "type": "object",
-      "required": [
-        "localRef"
-      ],
+      "required": ["localRef"],
       "properties": {
-        "alt": {
-          "type": "string",
-          "maxGraphemes": 2000
-        },
+        "alt": { "type": "string", "maxGraphemes": 2000 },
         "captions": {
           "type": "array",
-          "items": {
-            "ref": "#draftEmbedCaption",
-            "type": "ref"
-          },
+          "items": { "ref": "#draftEmbedCaption", "type": "ref" },
           "maxLength": 20
         },
-        "localRef": {
-          "ref": "#draftEmbedLocalRef",
-          "type": "ref"
-        }
+        "localRef": { "ref": "#draftEmbedLocalRef", "type": "ref" }
       }
     },
     "draftEmbedRecord": {
       "type": "object",
-      "required": [
-        "record"
-      ],
+      "required": ["record"],
       "properties": {
-        "record": {
-          "ref": "com.atproto.repo.strongRef",
-          "type": "ref"
-        }
+        "record": { "ref": "com.atproto.repo.strongRef", "type": "ref" }
       }
     },
     "draftEmbedCaption": {
       "type": "object",
-      "required": [
-        "lang",
-        "content"
-      ],
+      "required": ["lang", "content"],
       "properties": {
-        "lang": {
-          "type": "string",
-          "format": "language"
-        },
-        "content": {
-          "type": "string",
-          "maxLength": 10000
-        }
+        "lang": { "type": "string", "format": "language" },
+        "content": { "type": "string", "maxLength": 10000 }
+      }
+    },
+    "draftEmbedGallery": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": { "ref": "#draftEmbedGalleryItems", "type": "ref" }
       }
     },
     "draftEmbedExternal": {
       "type": "object",
-      "required": [
-        "uri"
-      ],
-      "properties": {
-        "uri": {
-          "type": "string",
-          "format": "uri"
-        }
-      }
+      "required": ["uri"],
+      "properties": { "uri": { "type": "string", "format": "uri" } }
     },
     "draftEmbedLocalRef": {
       "type": "object",
-      "required": [
-        "path"
-      ],
+      "required": ["path"],
       "properties": {
         "path": {
           "type": "string",
@@ -262,6 +188,12 @@
           "description": "Local, on-device ref to file to be embedded. Embeds are currently device-bound for drafts."
         }
       }
+    },
+    "draftEmbedGalleryItems": {
+      "type": "array",
+      "items": { "refs": ["#draftEmbedImage"], "type": "union" },
+      "maxLength": 20,
+      "description": "The schema-level maxLength of 20 is a future-proof ceiling. Clients should currently enforce a soft limit of 10 items in authoring UIs."
     }
   },
   "$type": "com.atproto.lexicon.schema",

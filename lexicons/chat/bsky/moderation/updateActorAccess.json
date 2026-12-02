@@ -6,21 +6,11 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "actor",
-            "allowAccess"
-          ],
+          "required": ["actor", "allowAccess"],
           "properties": {
-            "ref": {
-              "type": "string"
-            },
-            "actor": {
-              "type": "string",
-              "format": "did"
-            },
-            "allowAccess": {
-              "type": "boolean"
-            }
+            "ref": { "type": "string" },
+            "actor": { "type": "string", "format": "did" },
+            "allowAccess": { "type": "boolean" }
           }
         },
         "encoding": "application/json"

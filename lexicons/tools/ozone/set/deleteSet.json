@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "name"
-          ],
+          "required": ["name"],
           "properties": {
             "name": {
               "type": "string",
@@ -25,10 +23,7 @@
         }
       ],
       "output": {
-        "schema": {
-          "type": "object",
-          "properties": {}
-        },
+        "schema": { "type": "object", "properties": {} },
         "encoding": "application/json"
       },
       "description": "Delete an entire set. Attempting to delete a set that does not exist will result in an error."

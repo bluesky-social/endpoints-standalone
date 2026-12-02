@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "phone"
-          ],
+          "required": ["phone"],
           "properties": {
             "phone": {
               "type": "string",
@@ -19,24 +17,13 @@
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "RateLimitExceeded"
-        },
-        {
-          "name": "InvalidDid"
-        },
-        {
-          "name": "InvalidPhone"
-        },
-        {
-          "name": "InternalError"
-        }
+        { "name": "RateLimitExceeded" },
+        { "name": "InvalidDid" },
+        { "name": "InvalidPhone" },
+        { "name": "InternalError" }
       ],
       "output": {
-        "schema": {
-          "type": "object",
-          "properties": {}
-        },
+        "schema": { "type": "object", "properties": {} },
         "encoding": "application/json"
       },
       "description": "Starts a phone verification flow. The phone passed will receive a code via SMS that should be passed to `app.bsky.contact.verifyPhone`. Requires authentication."

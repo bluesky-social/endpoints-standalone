@@ -6,30 +6,15 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "key",
-            "scope",
-            "value"
-          ],
+          "required": ["key", "scope", "value"],
           "properties": {
-            "key": {
-              "type": "string",
-              "format": "nsid"
-            },
+            "key": { "type": "string", "format": "nsid" },
             "scope": {
               "type": "string",
-              "knownValues": [
-                "instance",
-                "personal"
-              ]
+              "knownValues": ["instance", "personal"]
             },
-            "value": {
-              "type": "unknown"
-            },
-            "description": {
-              "type": "string",
-              "maxLength": 2000
-            },
+            "value": { "type": "unknown" },
+            "description": { "type": "string", "maxLength": 2000 },
             "managerRole": {
               "type": "string",
               "knownValues": [
@@ -46,9 +31,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "option"
-          ],
+          "required": ["option"],
           "properties": {
             "option": {
               "ref": "tools.ozone.setting.defs#option",

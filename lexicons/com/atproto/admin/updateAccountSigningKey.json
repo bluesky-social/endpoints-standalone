@@ -6,15 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "did",
-            "signingKey"
-          ],
+          "required": ["did", "signingKey"],
           "properties": {
-            "did": {
-              "type": "string",
-              "format": "did"
-            },
+            "did": { "type": "string", "format": "did" },
             "signingKey": {
               "type": "string",
               "format": "did",

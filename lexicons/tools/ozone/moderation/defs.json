@@ -3,9 +3,7 @@
   "defs": {
     "modTool": {
       "type": "object",
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "properties": {
         "meta": {
           "type": "unknown",
@@ -20,38 +18,17 @@
     },
     "blobView": {
       "type": "object",
-      "required": [
-        "cid",
-        "mimeType",
-        "size",
-        "createdAt"
-      ],
+      "required": ["cid", "mimeType", "size", "createdAt"],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "size": {
-          "type": "integer"
-        },
+        "cid": { "type": "string", "format": "cid" },
+        "size": { "type": "integer" },
         "details": {
-          "refs": [
-            "#imageDetails",
-            "#videoDetails"
-          ],
+          "refs": ["#imageDetails", "#videoDetails"],
           "type": "union"
         },
-        "mimeType": {
-          "type": "string"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "moderation": {
-          "ref": "#moderation",
-          "type": "ref"
-        }
+        "mimeType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "moderation": { "ref": "#moderation", "type": "ref" }
       }
     },
     "repoView": {
@@ -64,45 +41,19 @@
         "moderation"
       ],
       "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
-        "email": {
-          "type": "string"
-        },
-        "handle": {
-          "type": "string",
-          "format": "handle"
-        },
-        "indexedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "did": { "type": "string", "format": "did" },
+        "email": { "type": "string" },
+        "handle": { "type": "string", "format": "handle" },
+        "indexedAt": { "type": "string", "format": "datetime" },
         "invitedBy": {
           "ref": "com.atproto.server.defs#inviteCode",
           "type": "ref"
         },
-        "inviteNote": {
-          "type": "string"
-        },
-        "moderation": {
-          "ref": "#moderation",
-          "type": "ref"
-        },
-        "deactivatedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "relatedRecords": {
-          "type": "array",
-          "items": {
-            "type": "unknown"
-          }
-        },
-        "invitesDisabled": {
-          "type": "boolean"
-        },
+        "inviteNote": { "type": "string" },
+        "moderation": { "ref": "#moderation", "type": "ref" },
+        "deactivatedAt": { "type": "string", "format": "datetime" },
+        "relatedRecords": { "type": "array", "items": { "type": "unknown" } },
+        "invitesDisabled": { "type": "boolean" },
         "threatSignatures": {
           "type": "array",
           "items": {
@@ -112,13 +63,18 @@
         }
       }
     },
+    "convoView": {
+      "type": "object",
+      "required": ["did", "convoId"],
+      "properties": {
+        "did": { "type": "string", "format": "did" },
+        "convoId": { "type": "string" }
+      }
+    },
     "moderation": {
       "type": "object",
       "properties": {
-        "subjectStatus": {
-          "ref": "#subjectStatusView",
-          "type": "ref"
-        }
+        "subjectStatus": { "ref": "#subjectStatusView", "type": "ref" }
       }
     },
     "recordView": {
@@ -133,36 +89,16 @@
         "repo"
       ],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "uri": {
-          "type": "string",
-          "format": "at-uri"
-        },
-        "repo": {
-          "ref": "#repoView",
-          "type": "ref"
-        },
-        "value": {
-          "type": "unknown"
-        },
+        "cid": { "type": "string", "format": "cid" },
+        "uri": { "type": "string", "format": "at-uri" },
+        "repo": { "ref": "#repoView", "type": "ref" },
+        "value": { "type": "unknown" },
         "blobCids": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "format": "cid"
-          }
+          "items": { "type": "string", "format": "cid" }
         },
-        "indexedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "moderation": {
-          "ref": "#moderation",
-          "type": "ref"
-        }
+        "indexedAt": { "type": "string", "format": "datetime" },
+        "moderation": { "ref": "#moderation", "type": "ref" }
       }
     },
     "reviewNone": {
@@ -175,100 +111,62 @@
     },
     "modEventTag": {
       "type": "object",
-      "required": [
-        "add",
-        "remove"
-      ],
+      "required": ["add", "remove"],
       "properties": {
         "add": {
           "type": "array",
-          "items": {
-            "type": "string"
-          },
+          "items": { "type": "string" },
           "description": "Tags to be added to the subject. If already exists, won't be duplicated."
         },
         "remove": {
           "type": "array",
-          "items": {
-            "type": "string"
-          },
+          "items": { "type": "string" },
           "description": "Tags to be removed to the subject. Ignores a tag If it doesn't exist, won't be duplicated."
         },
         "comment": {
           "type": "string",
           "description": "Additional comment about added/removed tags."
+        },
+        "durationInHours": {
+          "type": "integer",
+          "description": "Indicates how long the tags being added should remain before automatically being removed. Only applies to tags being added."
         }
       },
       "description": "Add/Remove a tag on a subject"
     },
     "recordEvent": {
       "type": "object",
-      "required": [
-        "timestamp",
-        "op"
-      ],
+      "required": ["timestamp", "op"],
       "properties": {
         "op": {
           "type": "string",
-          "knownValues": [
-            "create",
-            "update",
-            "delete"
-          ]
+          "knownValues": ["create", "update", "delete"]
         },
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "comment": {
-          "type": "string"
-        },
-        "timestamp": {
-          "type": "string",
-          "format": "datetime"
-        }
+        "cid": { "type": "string", "format": "cid" },
+        "comment": { "type": "string" },
+        "timestamp": { "type": "string", "format": "datetime" }
       },
       "description": "Logs lifecycle event on a record subject. Normally captured by automod from the firehose and emitted to ozone for historical tracking."
     },
     "subjectView": {
       "type": "object",
-      "required": [
-        "type",
-        "subject"
-      ],
+      "required": ["type", "subject"],
       "properties": {
-        "repo": {
-          "ref": "#repoViewDetail",
-          "type": "ref"
-        },
+        "repo": { "ref": "#repoViewDetail", "type": "ref" },
         "type": {
           "ref": "com.atproto.moderation.defs#subjectType",
           "type": "ref"
         },
-        "record": {
-          "ref": "#recordViewDetail",
-          "type": "ref"
-        },
-        "status": {
-          "ref": "#subjectStatusView",
-          "type": "ref"
-        },
-        "profile": {
-          "refs": [],
-          "type": "union"
-        },
-        "subject": {
-          "type": "string"
-        }
+        "record": { "ref": "#recordViewDetail", "type": "ref" },
+        "status": { "ref": "#subjectStatusView", "type": "ref" },
+        "profile": { "refs": [], "type": "union" },
+        "subject": { "type": "string" }
       },
       "description": "Detailed view of a subject. For record subjects, the author's repo and profile will be returned."
     },
     "accountEvent": {
       "type": "object",
-      "required": [
-        "timestamp",
-        "active"
-      ],
+      "required": ["timestamp", "active"],
       "properties": {
         "active": {
           "type": "boolean",
@@ -285,66 +183,24 @@
             "tombstoned"
           ]
         },
-        "comment": {
-          "type": "string"
-        },
-        "timestamp": {
-          "type": "string",
-          "format": "datetime"
-        }
+        "comment": { "type": "string" },
+        "timestamp": { "type": "string", "format": "datetime" }
       },
       "description": "Logs account status related events on a repo subject. Normally captured by automod from the firehose and emitted to ozone for historical tracking."
     },
-    "accountStats": {
-      "type": "object",
-      "properties": {
-        "appealCount": {
-          "type": "integer",
-          "description": "Total number of appeals against a moderation action on the account"
-        },
-        "reportCount": {
-          "type": "integer",
-          "description": "Total number of reports on the account"
-        },
-        "suspendCount": {
-          "type": "integer",
-          "description": "Number of times the account was suspended"
-        },
-        "escalateCount": {
-          "type": "integer",
-          "description": "Number of times the account was escalated"
-        },
-        "takedownCount": {
-          "type": "integer",
-          "description": "Number of times the account was taken down"
-        }
-      },
-      "description": "Statistics about a particular account subject"
-    },
     "imageDetails": {
       "type": "object",
-      "required": [
-        "width",
-        "height"
-      ],
+      "required": ["width", "height"],
       "properties": {
-        "width": {
-          "type": "integer"
-        },
-        "height": {
-          "type": "integer"
-        }
+        "width": { "type": "integer" },
+        "height": { "type": "integer" }
       }
     },
     "modEventMute": {
       "type": "object",
-      "required": [
-        "durationInHours"
-      ],
+      "required": ["durationInHours"],
       "properties": {
-        "comment": {
-          "type": "string"
-        },
+        "comment": { "type": "string" },
         "durationInHours": {
           "type": "integer",
           "description": "Indicates how long the subject should remain muted."
@@ -363,9 +219,7 @@
         "createdAt"
       ],
       "properties": {
-        "id": {
-          "type": "integer"
-        },
+        "id": { "type": "integer" },
         "event": {
           "refs": [
             "#modEventTakedown",
@@ -396,77 +250,22 @@
           ],
           "type": "union"
         },
-        "modTool": {
-          "ref": "#modTool",
-          "type": "ref"
-        },
+        "modTool": { "ref": "#modTool", "type": "ref" },
         "subject": {
           "refs": [
             "com.atproto.admin.defs#repoRef",
             "com.atproto.repo.strongRef",
-            "chat.bsky.convo.defs#messageRef"
+            "chat.bsky.convo.defs#messageRef",
+            "chat.bsky.convo.defs#convoRef"
           ],
           "type": "union"
         },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "createdBy": {
-          "type": "string",
-          "format": "did"
-        },
-        "creatorHandle": {
-          "type": "string"
-        },
-        "subjectHandle": {
-          "type": "string"
-        },
-        "subjectBlobCids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
+        "createdAt": { "type": "string", "format": "datetime" },
+        "createdBy": { "type": "string", "format": "did" },
+        "creatorHandle": { "type": "string" },
+        "subjectHandle": { "type": "string" },
+        "subjectBlobCids": { "type": "array", "items": { "type": "string" } }
       }
-    },
-    "recordsStats": {
-      "type": "object",
-      "properties": {
-        "pendingCount": {
-          "type": "integer",
-          "description": "Number of item currently in \"reviewOpen\" or \"reviewEscalated\" state"
-        },
-        "subjectCount": {
-          "type": "integer",
-          "description": "Total number of item in the set"
-        },
-        "totalReports": {
-          "type": "integer",
-          "description": "Cumulative sum of the number of reports on the items in the set"
-        },
-        "appealedCount": {
-          "type": "integer",
-          "description": "Number of items that were appealed at least once"
-        },
-        "reportedCount": {
-          "type": "integer",
-          "description": "Number of items that were reported at least once"
-        },
-        "escalatedCount": {
-          "type": "integer",
-          "description": "Number of items that were escalated at least once"
-        },
-        "processedCount": {
-          "type": "integer",
-          "description": "Number of item currently in \"reviewNone\" or \"reviewClosed\" state"
-        },
-        "takendownCount": {
-          "type": "integer",
-          "description": "Number of item currently taken down"
-        }
-      },
-      "description": "Statistics about a set of record subject items"
     },
     "reviewClosed": {
       "type": "token",
@@ -474,21 +273,11 @@
     },
     "videoDetails": {
       "type": "object",
-      "required": [
-        "width",
-        "height",
-        "length"
-      ],
+      "required": ["width", "height", "length"],
       "properties": {
-        "width": {
-          "type": "integer"
-        },
-        "height": {
-          "type": "integer"
-        },
-        "length": {
-          "type": "integer"
-        }
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "length": { "type": "integer" }
       }
     },
     "accountStrike": {
@@ -517,36 +306,19 @@
     },
     "identityEvent": {
       "type": "object",
-      "required": [
-        "timestamp"
-      ],
+      "required": ["timestamp"],
       "properties": {
-        "handle": {
-          "type": "string",
-          "format": "handle"
-        },
-        "comment": {
-          "type": "string"
-        },
-        "pdsHost": {
-          "type": "string",
-          "format": "uri"
-        },
-        "timestamp": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "tombstone": {
-          "type": "boolean"
-        }
+        "handle": { "type": "string", "format": "handle" },
+        "comment": { "type": "string" },
+        "pdsHost": { "type": "string", "format": "uri" },
+        "timestamp": { "type": "string", "format": "datetime" },
+        "tombstone": { "type": "boolean" }
       },
       "description": "Logs identity related events on a repo subject. Normally captured by automod from the firehose and emitted to ozone for historical tracking."
     },
     "modEventEmail": {
       "type": "object",
-      "required": [
-        "subjectLine"
-      ],
+      "required": ["subjectLine"],
       "properties": {
         "comment": {
           "type": "string",
@@ -558,9 +330,7 @@
         },
         "policies": {
           "type": "array",
-          "items": {
-            "type": "string"
-          },
+          "items": { "type": "string" },
           "maxLength": 5,
           "description": "Names/Keywords of the policies that necessitated the email."
         },
@@ -590,58 +360,26 @@
     },
     "modEventLabel": {
       "type": "object",
-      "required": [
-        "createLabelVals",
-        "negateLabelVals"
-      ],
+      "required": ["createLabelVals", "negateLabelVals"],
       "properties": {
-        "comment": {
-          "type": "string"
-        },
-        "createLabelVals": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
+        "comment": { "type": "string" },
+        "createLabelVals": { "type": "array", "items": { "type": "string" } },
         "durationInHours": {
           "type": "integer",
           "description": "Indicates how long the label will remain on the subject. Only applies on labels that are being added."
         },
-        "negateLabelVals": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
+        "negateLabelVals": { "type": "array", "items": { "type": "string" } }
       },
       "description": "Apply/Negate labels on a subject"
     },
     "recordHosting": {
       "type": "object",
-      "required": [
-        "status"
-      ],
+      "required": ["status"],
       "properties": {
-        "status": {
-          "type": "string",
-          "knownValues": [
-            "deleted",
-            "unknown"
-          ]
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "deletedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "datetime"
-        }
+        "status": { "type": "string", "knownValues": ["deleted", "unknown"] },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "deletedAt": { "type": "string", "format": "datetime" },
+        "updatedAt": { "type": "string", "format": "datetime" }
       }
     },
     "reporterStats": {
@@ -658,10 +396,7 @@
         "labeledRecordCount"
       ],
       "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
+        "did": { "type": "string", "format": "did" },
         "recordReportCount": {
           "type": "integer",
           "description": "The total number of reports made by the user on records."
@@ -698,9 +433,7 @@
     },
     "accountHosting": {
       "type": "object",
-      "required": [
-        "status"
-      ],
+      "required": ["status"],
       "properties": {
         "status": {
           "type": "string",
@@ -712,53 +445,41 @@
             "unknown"
           ]
         },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "deletedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "deactivatedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "reactivatedAt": {
-          "type": "string",
-          "format": "datetime"
-        }
+        "createdAt": { "type": "string", "format": "datetime" },
+        "deletedAt": { "type": "string", "format": "datetime" },
+        "updatedAt": { "type": "string", "format": "datetime" },
+        "deactivatedAt": { "type": "string", "format": "datetime" },
+        "reactivatedAt": { "type": "string", "format": "datetime" }
       }
     },
     "modEventDivert": {
       "type": "object",
-      "properties": {
-        "comment": {
-          "type": "string"
-        }
-      },
+      "properties": { "comment": { "type": "string" } },
       "description": "Divert a record's blobs to a 3rd party service for further scanning/tagging"
     },
     "modEventReport": {
       "type": "object",
-      "required": [
-        "reportType"
-      ],
+      "required": ["reportType"],
       "properties": {
-        "comment": {
-          "type": "string"
-        },
+        "comment": { "type": "string" },
         "reportType": {
           "ref": "com.atproto.moderation.defs#reasonType",
           "type": "ref"
         },
+        "appealLabel": { "type": "string" },
+        "appealActionId": { "type": "integer" },
         "isReporterMuted": {
           "type": "boolean",
           "description": "Set to true if the reporter was muted from reporting at the time of the event. These reports won't impact the reviewState of the subject."
+        },
+        "appealActionType": {
+          "type": "string",
+          "description": "Action reference type recorded when this appeal was submitted."
+        },
+        "appealSubmittedBy": {
+          "type": "string",
+          "format": "did",
+          "description": "Moderator who submitted this appeal on behalf of the affected account. Returned by moderator event APIs."
         }
       },
       "description": "Report a subject"
@@ -783,23 +504,12 @@
         "moderation"
       ],
       "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
-        "email": {
-          "type": "string"
-        },
-        "handle": {
-          "type": "string",
-          "format": "handle"
-        },
+        "did": { "type": "string", "format": "did" },
+        "email": { "type": "string" },
+        "handle": { "type": "string", "format": "handle" },
         "labels": {
           "type": "array",
-          "items": {
-            "ref": "com.atproto.label.defs#label",
-            "type": "ref"
-          }
+          "items": { "ref": "com.atproto.label.defs#label", "type": "ref" }
         },
         "invites": {
           "type": "array",
@@ -808,38 +518,17 @@
             "type": "ref"
           }
         },
-        "indexedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "indexedAt": { "type": "string", "format": "datetime" },
         "invitedBy": {
           "ref": "com.atproto.server.defs#inviteCode",
           "type": "ref"
         },
-        "inviteNote": {
-          "type": "string"
-        },
-        "moderation": {
-          "ref": "#moderationDetail",
-          "type": "ref"
-        },
-        "deactivatedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "relatedRecords": {
-          "type": "array",
-          "items": {
-            "type": "unknown"
-          }
-        },
-        "invitesDisabled": {
-          "type": "boolean"
-        },
-        "emailConfirmedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "inviteNote": { "type": "string" },
+        "moderation": { "ref": "#moderationDetail", "type": "ref" },
+        "deactivatedAt": { "type": "string", "format": "datetime" },
+        "relatedRecords": { "type": "array", "items": { "type": "unknown" } },
+        "invitesDisabled": { "type": "boolean" },
+        "emailConfirmedAt": { "type": "string", "format": "datetime" },
         "threatSignatures": {
           "type": "array",
           "items": {
@@ -856,9 +545,7 @@
           "type": "boolean",
           "description": "Make the comment persistent on the subject"
         },
-        "comment": {
-          "type": "string"
-        }
+        "comment": { "type": "string" }
       },
       "description": "Add a comment to a subject. An empty comment will clear any previously set sticky comment."
     },
@@ -868,23 +555,15 @@
     },
     "modEventEscalate": {
       "type": "object",
-      "properties": {
-        "comment": {
-          "type": "string"
-        }
-      }
+      "properties": { "comment": { "type": "string" } }
     },
     "modEventTakedown": {
       "type": "object",
       "properties": {
-        "comment": {
-          "type": "string"
-        },
+        "comment": { "type": "string" },
         "policies": {
           "type": "array",
-          "items": {
-            "type": "string"
-          },
+          "items": { "type": "string" },
           "maxLength": 5,
           "description": "Names/Keywords of the policies that drove the decision."
         },
@@ -898,13 +577,7 @@
         },
         "targetServices": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "knownValues": [
-              "appview",
-              "pds"
-            ]
-          },
+          "items": { "type": "string", "knownValues": ["appview", "pds"] },
           "description": "List of services where the takedown should be applied. If empty or not provided, takedown is applied on all configured services."
         },
         "durationInHours": {
@@ -926,10 +599,7 @@
     "moderationDetail": {
       "type": "object",
       "properties": {
-        "subjectStatus": {
-          "ref": "#subjectStatusView",
-          "type": "ref"
-        }
+        "subjectStatus": { "ref": "#subjectStatusView", "type": "ref" }
       }
     },
     "recordViewDetail": {
@@ -944,69 +614,32 @@
         "repo"
       ],
       "properties": {
-        "cid": {
-          "type": "string",
-          "format": "cid"
-        },
-        "uri": {
-          "type": "string",
-          "format": "at-uri"
-        },
-        "repo": {
-          "ref": "#repoView",
-          "type": "ref"
-        },
+        "cid": { "type": "string", "format": "cid" },
+        "uri": { "type": "string", "format": "at-uri" },
+        "repo": { "ref": "#repoView", "type": "ref" },
         "blobs": {
           "type": "array",
-          "items": {
-            "ref": "#blobView",
-            "type": "ref"
-          }
+          "items": { "ref": "#blobView", "type": "ref" }
         },
-        "value": {
-          "type": "unknown"
-        },
+        "value": { "type": "unknown" },
         "labels": {
           "type": "array",
-          "items": {
-            "ref": "com.atproto.label.defs#label",
-            "type": "ref"
-          }
+          "items": { "ref": "com.atproto.label.defs#label", "type": "ref" }
         },
-        "indexedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "moderation": {
-          "ref": "#moderationDetail",
-          "type": "ref"
-        }
+        "indexedAt": { "type": "string", "format": "datetime" },
+        "moderation": { "ref": "#moderationDetail", "type": "ref" }
       }
     },
     "repoViewNotFound": {
       "type": "object",
-      "required": [
-        "did"
-      ],
-      "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        }
-      }
+      "required": ["did"],
+      "properties": { "did": { "type": "string", "format": "did" } }
     },
     "ageAssuranceEvent": {
       "type": "object",
-      "required": [
-        "createdAt",
-        "status",
-        "attemptId"
-      ],
+      "required": ["createdAt", "status", "attemptId"],
       "properties": {
-        "access": {
-          "ref": "app.bsky.ageassurance.defs#access",
-          "type": "ref"
-        },
+        "access": { "ref": "app.bsky.ageassurance.defs#access", "type": "ref" },
         "initIp": {
           "type": "string",
           "description": "The IP address used when initiating the AA flow."
@@ -1018,11 +651,7 @@
         "status": {
           "type": "string",
           "description": "The status of the Age Assurance process.",
-          "knownValues": [
-            "unknown",
-            "pending",
-            "assured"
-          ]
+          "knownValues": ["unknown", "pending", "assured"]
         },
         "attemptId": {
           "type": "string",
@@ -1054,39 +683,24 @@
     },
     "subjectStatusView": {
       "type": "object",
-      "required": [
-        "id",
-        "subject",
-        "createdAt",
-        "updatedAt",
-        "reviewState"
-      ],
+      "required": ["id", "subject", "createdAt", "updatedAt", "reviewState"],
       "properties": {
-        "id": {
-          "type": "integer"
-        },
-        "tags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
+        "id": { "type": "integer" },
+        "tags": { "type": "array", "items": { "type": "string" } },
         "comment": {
           "type": "string",
           "description": "Sticky comment on the subject."
         },
         "hosting": {
-          "refs": [
-            "#accountHosting",
-            "#recordHosting"
-          ],
+          "refs": ["#accountHosting", "#recordHosting"],
           "type": "union"
         },
         "subject": {
           "refs": [
             "com.atproto.admin.defs#repoRef",
             "com.atproto.repo.strongRef",
-            "chat.bsky.convo.defs#messageRef"
+            "chat.bsky.convo.defs#messageRef",
+            "chat.bsky.convo.defs#convoRef"
           ],
           "type": "union"
         },
@@ -1099,36 +713,15 @@
           "format": "datetime",
           "description": "Timestamp referencing the first moderation status impacting event was emitted on the subject"
         },
-        "muteUntil": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "takendown": {
-          "type": "boolean"
-        },
+        "muteUntil": { "type": "string", "format": "datetime" },
+        "takendown": { "type": "boolean" },
         "updatedAt": {
           "type": "string",
           "format": "datetime",
           "description": "Timestamp referencing when the last update was made to the moderation status of the subject"
         },
-        "reviewState": {
-          "ref": "#subjectReviewState",
-          "type": "ref"
-        },
-        "accountStats": {
-          "ref": "#accountStats",
-          "type": "ref",
-          "description": "Statistics related to the account subject"
-        },
-        "recordsStats": {
-          "ref": "#recordsStats",
-          "type": "ref",
-          "description": "Statistics related to the record subjects authored by the subject's account"
-        },
-        "suspendUntil": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "reviewState": { "ref": "#subjectReviewState", "type": "ref" },
+        "suspendUntil": { "type": "string", "format": "datetime" },
         "accountStrike": {
           "ref": "#accountStrike",
           "type": "ref",
@@ -1145,50 +738,24 @@
           "format": "datetime",
           "description": "Timestamp referencing when the author of the subject appealed a moderation action"
         },
-        "lastReportedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "lastReviewedAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "lastReviewedBy": {
-          "type": "string",
-          "format": "did"
-        },
+        "lastReportedAt": { "type": "string", "format": "datetime" },
+        "lastReviewedAt": { "type": "string", "format": "datetime" },
+        "lastReviewedBy": { "type": "string", "format": "did" },
         "subjectBlobCids": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "format": "cid"
-          }
+          "items": { "type": "string", "format": "cid" }
         },
         "ageAssuranceState": {
           "type": "string",
           "description": "Current age assurance state of the subject.",
-          "knownValues": [
-            "pending",
-            "assured",
-            "unknown",
-            "reset",
-            "blocked"
-          ]
+          "knownValues": ["pending", "assured", "unknown", "reset", "blocked"]
         },
-        "subjectRepoHandle": {
-          "type": "string"
-        },
-        "muteReportingUntil": {
-          "type": "string",
-          "format": "datetime"
-        },
+        "subjectRepoHandle": { "type": "string" },
+        "muteReportingUntil": { "type": "string", "format": "datetime" },
         "ageAssuranceUpdatedBy": {
           "type": "string",
           "description": "Whether or not the last successful update to age assurance was made by the user or admin.",
-          "knownValues": [
-            "admin",
-            "user"
-          ]
+          "knownValues": ["admin", "user"]
         }
       }
     },
@@ -1203,9 +770,7 @@
         "createdAt"
       ],
       "properties": {
-        "id": {
-          "type": "integer"
-        },
+        "id": { "type": "integer" },
         "event": {
           "refs": [
             "#modEventTakedown",
@@ -1236,47 +801,29 @@
           ],
           "type": "union"
         },
-        "modTool": {
-          "ref": "#modTool",
-          "type": "ref"
-        },
+        "modTool": { "ref": "#modTool", "type": "ref" },
         "subject": {
           "refs": [
             "#repoView",
             "#repoViewNotFound",
             "#recordView",
-            "#recordViewNotFound"
+            "#recordViewNotFound",
+            "#convoView"
           ],
           "type": "union"
         },
-        "createdAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "createdBy": {
-          "type": "string",
-          "format": "did"
-        },
+        "createdAt": { "type": "string", "format": "datetime" },
+        "createdBy": { "type": "string", "format": "did" },
         "subjectBlobs": {
           "type": "array",
-          "items": {
-            "ref": "#blobView",
-            "type": "ref"
-          }
+          "items": { "ref": "#blobView", "type": "ref" }
         }
       }
     },
     "recordViewNotFound": {
       "type": "object",
-      "required": [
-        "uri"
-      ],
-      "properties": {
-        "uri": {
-          "type": "string",
-          "format": "at-uri"
-        }
-      }
+      "required": ["uri"],
+      "properties": { "uri": { "type": "string", "format": "at-uri" } }
     },
     "subjectReviewState": {
       "type": "string",
@@ -1290,9 +837,7 @@
     "modEventAcknowledge": {
       "type": "object",
       "properties": {
-        "comment": {
-          "type": "string"
-        },
+        "comment": { "type": "string" },
         "acknowledgeAccountSubjects": {
           "type": "boolean",
           "description": "If true, all other reports on content authored by this account will be resolved (acknowledged)."
@@ -1301,19 +846,9 @@
     },
     "scheduledActionView": {
       "type": "object",
-      "required": [
-        "id",
-        "action",
-        "did",
-        "createdBy",
-        "createdAt",
-        "status"
-      ],
+      "required": ["id", "action", "did", "createdBy", "createdAt", "status"],
       "properties": {
-        "id": {
-          "type": "integer",
-          "description": "Auto-incrementing row ID"
-        },
+        "id": { "type": "integer", "description": "Auto-incrementing row ID" },
         "did": {
           "type": "string",
           "format": "did",
@@ -1322,19 +857,12 @@
         "action": {
           "type": "string",
           "description": "Type of action to be executed",
-          "knownValues": [
-            "takedown"
-          ]
+          "knownValues": ["takedown"]
         },
         "status": {
           "type": "string",
           "description": "Current status of the scheduled action",
-          "knownValues": [
-            "pending",
-            "executed",
-            "cancelled",
-            "failed"
-          ]
+          "knownValues": ["pending", "executed", "cancelled", "failed"]
         },
         "createdAt": {
           "type": "string",
@@ -1393,9 +921,7 @@
     "modEventMuteReporter": {
       "type": "object",
       "properties": {
-        "comment": {
-          "type": "string"
-        },
+        "comment": { "type": "string" },
         "durationInHours": {
           "type": "integer",
           "description": "Indicates how long the account should remain muted. Falsy value here means a permanent mute."
@@ -1405,57 +931,33 @@
     },
     "modEventPriorityScore": {
       "type": "object",
-      "required": [
-        "score"
-      ],
+      "required": ["score"],
       "properties": {
-        "score": {
-          "type": "integer",
-          "maximum": 100,
-          "minimum": 0
-        },
-        "comment": {
-          "type": "string"
-        }
+        "score": { "type": "integer", "maximum": 100, "minimum": 0 },
+        "comment": { "type": "string" }
       },
       "description": "Set priority score of the subject. Higher score means higher priority."
     },
     "modEventResolveAppeal": {
       "type": "object",
       "properties": {
-        "comment": {
-          "type": "string",
-          "description": "Describe resolution."
-        }
+        "comment": { "type": "string", "description": "Describe resolution." }
       },
       "description": "Resolve appeal on a subject"
     },
     "scheduleTakedownEvent": {
       "type": "object",
       "properties": {
-        "comment": {
-          "type": "string"
-        },
-        "executeAt": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "executeAfter": {
-          "type": "string",
-          "format": "datetime"
-        },
-        "executeUntil": {
-          "type": "string",
-          "format": "datetime"
-        }
+        "comment": { "type": "string" },
+        "executeAt": { "type": "string", "format": "datetime" },
+        "executeAfter": { "type": "string", "format": "datetime" },
+        "executeUntil": { "type": "string", "format": "datetime" }
       },
       "description": "Logs a scheduled takedown action for an account."
     },
     "ageAssurancePurgeEvent": {
       "type": "object",
-      "required": [
-        "comment"
-      ],
+      "required": ["comment"],
       "properties": {
         "comment": {
           "type": "string",
@@ -1488,9 +990,7 @@
         },
         "policies": {
           "type": "array",
-          "items": {
-            "type": "string"
-          },
+          "items": { "type": "string" },
           "maxLength": 5,
           "description": "Names/Keywords of the policy infraction for which takedown is being reversed."
         },
@@ -1501,29 +1001,24 @@
         "severityLevel": {
           "type": "string",
           "description": "Severity level of the violation. Usually set from the last policy infraction's severity."
+        },
+        "strikeExpiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the strike should expire. If not provided, the strike never expires."
         }
       },
       "description": "Revert take down action on a subject"
     },
     "ageAssuranceOverrideEvent": {
       "type": "object",
-      "required": [
-        "comment",
-        "status"
-      ],
+      "required": ["comment", "status"],
       "properties": {
-        "access": {
-          "ref": "app.bsky.ageassurance.defs#access",
-          "type": "ref"
-        },
+        "access": { "ref": "app.bsky.ageassurance.defs#access", "type": "ref" },
         "status": {
           "type": "string",
           "description": "The status to be set for the user decided by a moderator, overriding whatever value the user had previously. Use reset to default to original state.",
-          "knownValues": [
-            "assured",
-            "reset",
-            "blocked"
-          ]
+          "knownValues": ["assured", "reset", "blocked"]
         },
         "comment": {
           "type": "string",
@@ -1543,18 +1038,12 @@
     },
     "cancelScheduledTakedownEvent": {
       "type": "object",
-      "properties": {
-        "comment": {
-          "type": "string"
-        }
-      },
+      "properties": { "comment": { "type": "string" } },
       "description": "Logs cancellation of a scheduled takedown action for an account."
     },
     "revokeAccountCredentialsEvent": {
       "type": "object",
-      "required": [
-        "comment"
-      ],
+      "required": ["comment"],
       "properties": {
         "comment": {
           "type": "string",

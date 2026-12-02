@@ -6,37 +6,21 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "convoId"
-          ],
-          "properties": {
-            "convoId": {
-              "type": "string"
-            }
-          }
+          "required": ["convoId"],
+          "properties": { "convoId": { "type": "string" } }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "InvalidConvo"
-        },
-        {
-          "name": "InsufficientRole"
-        },
-        {
-          "name": "NoJoinLink"
-        },
-        {
-          "name": "LinkAlreadyEnabled"
-        }
+        { "name": "InvalidConvo" },
+        { "name": "InsufficientRole" },
+        { "name": "NoJoinLink" },
+        { "name": "LinkAlreadyEnabled" }
       ],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "joinLink"
-          ],
+          "required": ["joinLink"],
           "properties": {
             "joinLink": {
               "ref": "chat.bsky.group.defs#joinLinkView",
@@ -46,7 +30,7 @@
         },
         "encoding": "application/json"
       },
-      "description": "[NOTE: This is under active development and should be considered unstable while this note is here]. Re-enables a previously disabled join link for the group convo."
+      "description": "Re-enables a previously disabled join link for the group convo."
     }
   },
   "$type": "com.atproto.lexicon.schema",

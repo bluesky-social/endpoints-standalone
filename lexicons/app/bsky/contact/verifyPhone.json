@@ -6,10 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "phone",
-            "code"
-          ],
+          "required": ["phone", "code"],
           "properties": {
             "code": {
               "type": "string",
@@ -24,28 +21,16 @@
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "RateLimitExceeded"
-        },
-        {
-          "name": "InvalidDid"
-        },
-        {
-          "name": "InvalidPhone"
-        },
-        {
-          "name": "InvalidCode"
-        },
-        {
-          "name": "InternalError"
-        }
+        { "name": "RateLimitExceeded" },
+        { "name": "InvalidDid" },
+        { "name": "InvalidPhone" },
+        { "name": "InvalidCode" },
+        { "name": "InternalError" }
       ],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "token"
-          ],
+          "required": ["token"],
           "properties": {
             "token": {
               "type": "string",

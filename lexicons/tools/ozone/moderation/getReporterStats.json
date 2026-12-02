@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "stats"
-          ],
+          "required": ["stats"],
           "properties": {
             "stats": {
               "type": "array",
@@ -23,16 +21,11 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "dids"
-        ],
+        "required": ["dids"],
         "properties": {
           "dids": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "did"
-            },
+            "items": { "type": "string", "format": "did" },
             "maxLength": 100
           }
         }

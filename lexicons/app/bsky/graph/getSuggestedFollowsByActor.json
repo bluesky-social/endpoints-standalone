@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "suggestions"
-          ],
+          "required": ["suggestions"],
           "properties": {
             "recId": {
               "type": "integer",
@@ -36,14 +34,9 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "actor"
-        ],
+        "required": ["actor"],
         "properties": {
-          "actor": {
-            "type": "string",
-            "format": "at-identifier"
-          }
+          "actor": { "type": "string", "format": "at-identifier" }
         }
       },
       "description": "Enumerates follows similar to a given account (actor). Expected use is to recommend additional accounts immediately after following one account."

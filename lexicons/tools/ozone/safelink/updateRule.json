@@ -6,12 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "url",
-            "pattern",
-            "action",
-            "reason"
-          ],
+          "required": ["url", "pattern", "action", "reason"],
           "properties": {
             "url": {
               "type": "string",
@@ -24,6 +19,12 @@
             "reason": {
               "ref": "tools.ozone.safelink.defs#reasonType",
               "type": "ref"
+            },
+            "source": {
+              "type": "string",
+              "default": "ozone/default",
+              "maxLength": 128,
+              "description": "Source of the rule to update"
             },
             "comment": {
               "type": "string",
@@ -46,13 +47,14 @@
         {
           "name": "RuleNotFound",
           "description": "No active rule found for this URL/domain"
+        },
+        {
+          "name": "RuleSourceConflict",
+          "description": "A rule for this URL/domain is owned by another source"
         }
       ],
       "output": {
-        "schema": {
-          "ref": "tools.ozone.safelink.defs#event",
-          "type": "ref"
-        },
+        "schema": { "ref": "tools.ozone.safelink.defs#event", "type": "ref" },
         "encoding": "application/json"
       },
       "description": "Update an existing URL safety rule"

@@ -6,11 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "convoId",
-            "messageId",
-            "value"
-          ],
+          "required": ["convoId", "messageId", "value"],
           "properties": {
             "value": {
               "type": "string",
@@ -19,20 +15,14 @@
               "maxGraphemes": 1,
               "minGraphemes": 1
             },
-            "convoId": {
-              "type": "string"
-            },
-            "messageId": {
-              "type": "string"
-            }
+            "convoId": { "type": "string" },
+            "messageId": { "type": "string" }
           }
         },
         "encoding": "application/json"
       },
       "errors": [
-        {
-          "name": "InvalidConvo"
-        },
+        { "name": "InvalidConvo" },
         {
           "name": "ReactionNotAllowed",
           "description": "Indicates that reactions are not allowed on this message, e.g. because it is a system message."
@@ -53,9 +43,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "message"
-          ],
+          "required": ["message"],
           "properties": {
             "message": {
               "ref": "chat.bsky.convo.defs#messageView",

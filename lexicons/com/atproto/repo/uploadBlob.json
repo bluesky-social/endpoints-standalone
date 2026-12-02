@@ -3,20 +3,12 @@
   "defs": {
     "main": {
       "type": "procedure",
-      "input": {
-        "encoding": "*/*"
-      },
+      "input": { "encoding": "*/*" },
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "blob"
-          ],
-          "properties": {
-            "blob": {
-              "type": "blob"
-            }
-          }
+          "required": ["blob"],
+          "properties": { "blob": { "type": "blob" } }
         },
         "encoding": "application/json"
       },

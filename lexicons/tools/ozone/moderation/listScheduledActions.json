@@ -6,9 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "statuses"
-          ],
+          "required": ["statuses"],
           "properties": {
             "limit": {
               "type": "integer",
@@ -25,22 +23,14 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "knownValues": [
-                  "pending",
-                  "executed",
-                  "cancelled",
-                  "failed"
-                ]
+                "knownValues": ["pending", "executed", "cancelled", "failed"]
               },
               "minLength": 1,
               "description": "Filter actions by status"
             },
             "subjects": {
               "type": "array",
-              "items": {
-                "type": "string",
-                "format": "did"
-              },
+              "items": { "type": "string", "format": "did" },
               "maxLength": 100,
               "description": "Filter actions for specific DID subjects"
             },
@@ -61,9 +51,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "actions"
-          ],
+          "required": ["actions"],
           "properties": {
             "cursor": {
               "type": "string",

@@ -6,11 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "repo",
-            "collection",
-            "rkey"
-          ],
+          "required": ["repo", "collection", "rkey"],
           "properties": {
             "repo": {
               "type": "string",
@@ -41,11 +37,7 @@
         },
         "encoding": "application/json"
       },
-      "errors": [
-        {
-          "name": "InvalidSwap"
-        }
-      ],
+      "errors": [{ "name": "InvalidSwap" }],
       "output": {
         "schema": {
           "type": "object",

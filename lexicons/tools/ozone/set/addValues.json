@@ -6,10 +6,7 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "name",
-            "values"
-          ],
+          "required": ["name", "values"],
           "properties": {
             "name": {
               "type": "string",
@@ -17,9 +14,7 @@
             },
             "values": {
               "type": "array",
-              "items": {
-                "type": "string"
-              },
+              "items": { "type": "string" },
               "maxLength": 1000,
               "minLength": 1,
               "description": "Array of string values to add to the set"

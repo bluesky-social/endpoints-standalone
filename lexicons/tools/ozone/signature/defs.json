@@ -3,17 +3,10 @@
   "defs": {
     "sigDetail": {
       "type": "object",
-      "required": [
-        "property",
-        "value"
-      ],
+      "required": ["property", "value"],
       "properties": {
-        "value": {
-          "type": "string"
-        },
-        "property": {
-          "type": "string"
-        }
+        "value": { "type": "string" },
+        "property": { "type": "string" }
       }
     }
   },

@@ -12,15 +12,8 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "did"
-        ],
-        "properties": {
-          "did": {
-            "type": "string",
-            "format": "did"
-          }
-        }
+        "required": ["did"],
+        "properties": { "did": { "type": "string", "format": "did" } }
       },
       "description": "Get details about an account."
     }

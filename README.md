@@ -58,9 +58,8 @@ out/  (index.html + openapi.<view>.json + scalar.standalone.js — fully self-co
   (the only public host that serves those — the AppView `501`s them, the PDS
   auth-gates them); Jetstream points at its own hosts.
 - **Jetstream is a partial special case.** Jetstream's archive/backfill methods are
-  ordinary XRPC and convert like everything else, but two things differ: (1) their
-  lexicons aren't on-network yet, so they're hand-vendored under `vendored-lexicons/`
-  (build globs both that and `lexicons/`); (2) the live stream (`/subscribe`) is a
+  ordinary XRPC and convert like everything else (a few operator-only methods are
+  dropped via `EXCLUDE` in `endpoints.config.ts`), but the live stream (`/subscribe`) is a
   WebSocket, which OpenAPI can't model and the converter skips, so it's documented
   via a hand-authored OpenAPI GET card (`JETSTREAM_WEBSOCKET_PATHS` in
   `build-openapi.ts`) — the handshake genuinely is a GET, the query params are the
@@ -118,10 +117,4 @@ with the app password stored as a CI secret.
   loopback-DNS bug that breaks `lex`'s `_lexicon.*` TXT lookups). It is a no-op on
   healthy systems, including Linux CI.
 - `openapi.*.json` and `out/` are git-ignored; they are regenerated from the
-  committed `lexicons/` + `lexicons.json` (and the committed `vendored-lexicons/`).
-- `vendored-lexicons/` holds lexicons that aren't resolvable on-network yet
-  (currently Jetstream's `network.bsky.jetstream.*`), hand-copied from their source
-  repo. It's a stopgap — `seed-allowlist.ts` `rmSync`s `lexicons/` every run, so
-  these can't live there. **TODO:** once those schemas are published on-network, add
-  their authority DID to `SCHEMA_AUTHORITIES` and drop the vendored copies. See
-  `vendored-lexicons/README.md`.
+  committed `lexicons/` + `lexicons.json`.

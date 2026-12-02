@@ -6,9 +6,7 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "starterPacks"
-          ],
+          "required": ["starterPacks"],
           "properties": {
             "starterPacks": {
               "type": "array",
@@ -23,16 +21,11 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "uris"
-        ],
+        "required": ["uris"],
         "properties": {
           "uris": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "format": "at-uri"
-            },
+            "items": { "type": "string", "format": "at-uri" },
             "maxLength": 25
           }
         }

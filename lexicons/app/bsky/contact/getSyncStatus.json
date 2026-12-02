@@ -3,14 +3,7 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "InvalidDid"
-        },
-        {
-          "name": "InternalError"
-        }
-      ],
+      "errors": [{ "name": "InvalidDid" }, { "name": "InternalError" }],
       "output": {
         "schema": {
           "type": "object",
@@ -24,10 +17,7 @@
         },
         "encoding": "application/json"
       },
-      "parameters": {
-        "type": "params",
-        "properties": {}
-      },
+      "parameters": { "type": "params", "properties": {} },
       "description": "Gets the user's current contact import status. Requires authentication."
     }
   },

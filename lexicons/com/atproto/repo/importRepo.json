@@ -3,9 +3,7 @@
   "defs": {
     "main": {
       "type": "procedure",
-      "input": {
-        "encoding": "application/vnd.ipld.car"
-      },
+      "input": { "encoding": "application/vnd.ipld.car" },
       "description": "Import a repo in the form of a CAR file. Requires Content-Length HTTP header to be set."
     }
   },

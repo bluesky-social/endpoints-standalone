@@ -6,14 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "actor"
-          ],
+          "required": ["actor"],
           "properties": {
-            "actor": {
-              "type": "string",
-              "format": "at-identifier"
-            }
+            "actor": { "type": "string", "format": "at-identifier" }
           }
         },
         "encoding": "application/json"

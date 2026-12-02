@@ -3,24 +3,13 @@
   "defs": {
     "main": {
       "type": "query",
-      "errors": [
-        {
-          "name": "InvalidConvo"
-        },
-        {
-          "name": "InsufficientRole"
-        }
-      ],
+      "errors": [{ "name": "InvalidConvo" }, { "name": "InsufficientRole" }],
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "requests"
-          ],
+          "required": ["requests"],
           "properties": {
-            "cursor": {
-              "type": "string"
-            },
+            "cursor": { "type": "string" },
             "requests": {
               "type": "array",
               "items": {
@@ -34,9 +23,7 @@
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "convoId"
-        ],
+        "required": ["convoId"],
         "properties": {
           "limit": {
             "type": "integer",
@@ -44,15 +31,11 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          },
-          "convoId": {
-            "type": "string"
-          }
+          "cursor": { "type": "string" },
+          "convoId": { "type": "string" }
         }
       },
-      "description": "[NOTE: This is under active development and should be considered unstable while this note is here]. Lists a page of request to join a group (via join link) the user owns. Shows the data from the owner's point of view."
+      "description": "Lists a page of request to join a group (via join link) the user owns. Shows the data from the owner's point of view."
     }
   },
   "$type": "com.atproto.lexicon.schema",

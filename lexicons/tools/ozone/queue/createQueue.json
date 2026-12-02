@@ -1,0 +1,95 @@
+{
+  "id": "tools.ozone.queue.createQueue",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "input": {
+        "schema": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Display name for the queue (must be unique)"
+            },
+            "collection": {
+              "type": "string",
+              "format": "nsid",
+              "description": "Collection name for record subjects. Omit to accept every collection."
+            },
+            "accountTags": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "maxLength": 25,
+              "description": "Match any of these tags on the account that is being reported against."
+            },
+            "description": {
+              "type": "string",
+              "description": "Optional description of the queue"
+            },
+            "reportTypes": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Report reason types (fully qualified NSIDs)"
+            },
+            "reporterTags": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "maxLength": 25,
+              "description": "Match any listed tag on the account submitting the report."
+            },
+            "strictAccess": {
+              "type": "boolean",
+              "description": "Admins can always list this queue and browse its reports. Other roles require an active queue assignment. Individual report and moderation event access is unchanged."
+            },
+            "subjectTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "knownValues": ["account", "record", "message", "conversation"]
+              },
+              "description": "Subject types this queue accepts"
+            },
+            "recommendedLabels": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Labels to recommend for this queue and use as fallback appeal routing mappings"
+            },
+            "recommendedPolicies": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Policy keys to recommend when actioning reports in this queue"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "errors": [
+        {
+          "name": "InvalidRecommendedPolicies",
+          "description": "One or more recommended policy keys do not exist in the configured policy list"
+        },
+        {
+          "name": "ConflictingQueue",
+          "description": "The queue configuration conflicts with an existing queue"
+        }
+      ],
+      "output": {
+        "schema": {
+          "type": "object",
+          "required": ["queue"],
+          "properties": {
+            "queue": {
+              "ref": "tools.ozone.queue.defs#queueView",
+              "type": "ref"
+            }
+          }
+        },
+        "encoding": "application/json"
+      },
+      "description": "Create a new moderation queue. A queue with omitted or empty subjectTypes or reportTypes must have reports assigned to it manually via (1) `modTool.meta.queueId` in `tools.ozone.moderation.emitEvent` or (2) `tools.ozone.report.reassignQueue`."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

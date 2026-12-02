@@ -6,14 +6,9 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "account",
-            "email"
-          ],
+          "required": ["account", "email"],
           "properties": {
-            "email": {
-              "type": "string"
-            },
+            "email": { "type": "string" },
             "account": {
               "type": "string",
               "format": "at-identifier",

@@ -6,20 +6,13 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "sets"
-          ],
+          "required": ["sets"],
           "properties": {
             "sets": {
               "type": "array",
-              "items": {
-                "ref": "tools.ozone.set.defs#setView",
-                "type": "ref"
-              }
+              "items": { "ref": "tools.ozone.set.defs#setView", "type": "ref" }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
@@ -33,26 +26,15 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          },
+          "cursor": { "type": "string" },
           "sortBy": {
-            "enum": [
-              "name",
-              "createdAt",
-              "updatedAt"
-            ],
+            "enum": ["name", "createdAt", "updatedAt"],
             "type": "string",
             "default": "name"
           },
-          "namePrefix": {
-            "type": "string"
-          },
+          "namePrefix": { "type": "string" },
           "sortDirection": {
-            "enum": [
-              "asc",
-              "desc"
-            ],
+            "enum": ["asc", "desc"],
             "type": "string",
             "default": "asc",
             "description": "Defaults to ascending order of name field."

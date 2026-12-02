@@ -6,29 +6,20 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "lists"
-          ],
+          "required": ["lists"],
           "properties": {
             "lists": {
               "type": "array",
-              "items": {
-                "ref": "app.bsky.graph.defs#listView",
-                "type": "ref"
-              }
+              "items": { "ref": "app.bsky.graph.defs#listView", "type": "ref" }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "actor"
-        ],
+        "required": ["actor"],
         "properties": {
           "actor": {
             "type": "string",
@@ -41,17 +32,12 @@
             "maximum": 100,
             "minimum": 1
           },
-          "cursor": {
-            "type": "string"
-          },
+          "cursor": { "type": "string" },
           "purposes": {
             "type": "array",
             "items": {
               "type": "string",
-              "knownValues": [
-                "modlist",
-                "curatelist"
-              ]
+              "knownValues": ["modlist", "curatelist"]
             },
             "description": "Optional filter by list purpose. If not specified, all supported types are returned."
           }

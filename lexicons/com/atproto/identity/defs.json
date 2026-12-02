@@ -3,16 +3,9 @@
   "defs": {
     "identityInfo": {
       "type": "object",
-      "required": [
-        "did",
-        "handle",
-        "didDoc"
-      ],
+      "required": ["did", "handle", "didDoc"],
       "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        },
+        "did": { "type": "string", "format": "did" },
         "didDoc": {
           "type": "unknown",
           "description": "The complete DID document for the identity."

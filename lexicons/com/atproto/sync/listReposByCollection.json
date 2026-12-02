@@ -6,29 +6,20 @@
       "output": {
         "schema": {
           "type": "object",
-          "required": [
-            "repos"
-          ],
+          "required": ["repos"],
           "properties": {
             "repos": {
               "type": "array",
-              "items": {
-                "ref": "#repo",
-                "type": "ref"
-              }
+              "items": { "ref": "#repo", "type": "ref" }
             },
-            "cursor": {
-              "type": "string"
-            }
+            "cursor": { "type": "string" }
           }
         },
         "encoding": "application/json"
       },
       "parameters": {
         "type": "params",
-        "required": [
-          "collection"
-        ],
+        "required": ["collection"],
         "properties": {
           "limit": {
             "type": "integer",
@@ -37,28 +28,16 @@
             "minimum": 1,
             "description": "Maximum size of response set. Recommend setting a large maximum (1000+) when enumerating large DID lists."
           },
-          "cursor": {
-            "type": "string"
-          },
-          "collection": {
-            "type": "string",
-            "format": "nsid"
-          }
+          "cursor": { "type": "string" },
+          "collection": { "type": "string", "format": "nsid" }
         }
       },
       "description": "Enumerates all the DIDs which have records with the given collection NSID."
     },
     "repo": {
       "type": "object",
-      "required": [
-        "did"
-      ],
-      "properties": {
-        "did": {
-          "type": "string",
-          "format": "did"
-        }
-      }
+      "required": ["did"],
+      "properties": { "did": { "type": "string", "format": "did" } }
     }
   },
   "$type": "com.atproto.lexicon.schema",

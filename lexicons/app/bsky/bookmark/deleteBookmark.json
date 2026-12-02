@@ -6,15 +6,8 @@
       "input": {
         "schema": {
           "type": "object",
-          "required": [
-            "uri"
-          ],
-          "properties": {
-            "uri": {
-              "type": "string",
-              "format": "at-uri"
-            }
-          }
+          "required": ["uri"],
+          "properties": { "uri": { "type": "string", "format": "at-uri" } }
         },
         "encoding": "application/json"
       },
