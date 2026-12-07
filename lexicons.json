@@ -304,6 +304,7 @@
     "tools.ozone.report.getLatestReport",
     "tools.ozone.report.getLiveStats",
     "tools.ozone.report.getReport",
+    "tools.ozone.report.getStatGroupDetails",
     "tools.ozone.report.listActivities",
     "tools.ozone.report.queryActivities",
     "tools.ozone.report.queryModeratorActivity",
@@ -1539,11 +1540,11 @@
     },
     "tools.ozone.inbox.claimPushNotifications": {
       "uri": "at://did:plc:33dt5kftu3jq2h5h4jjlqezt/com.atproto.lexicon.schema/tools.ozone.inbox.claimPushNotifications",
-      "cid": "bafyreiax26d7i3aq4ielcpkhndhi3ry7jahpjekh45rnj22gyjfhuhl3nq"
+      "cid": "bafyreichxcdev36hjf5wb6mvyivtmkmo3jgch5g7gmqe77ffxnohyzowpq"
     },
     "tools.ozone.inbox.defs": {
       "uri": "at://did:plc:33dt5kftu3jq2h5h4jjlqezt/com.atproto.lexicon.schema/tools.ozone.inbox.defs",
-      "cid": "bafyreigvobc4sl6noja3onf23qe52tbm4jkhg5bsfzeghefgykgf73mlea"
+      "cid": "bafyreieiuaukctl4gv7mc6dnb3b2kngbcfa5yhml3hkgldn5dltlz46mii"
     },
     "tools.ozone.inbox.getAccountStatus": {
       "uri": "at://did:plc:33dt5kftu3jq2h5h4jjlqezt/com.atproto.lexicon.schema/tools.ozone.inbox.getAccountStatus",
@@ -1732,6 +1733,10 @@
     "tools.ozone.report.getReport": {
       "uri": "at://did:plc:33dt5kftu3jq2h5h4jjlqezt/com.atproto.lexicon.schema/tools.ozone.report.getReport",
       "cid": "bafyreiawwm7dpli4zqu5c6x6jomuy6e3jsxy5ncmoehb3jade5svfpmwhi"
+    },
+    "tools.ozone.report.getStatGroupDetails": {
+      "uri": "at://did:plc:33dt5kftu3jq2h5h4jjlqezt/com.atproto.lexicon.schema/tools.ozone.report.getStatGroupDetails",
+      "cid": "bafyreicb35gixh3omgcusutgdvyi5zbqklmo5gatqbjvoeh7kmlnltlytm"
     },
     "tools.ozone.report.listActivities": {
       "uri": "at://did:plc:33dt5kftu3jq2h5h4jjlqezt/com.atproto.lexicon.schema/tools.ozone.report.listActivities",
