@@ -29,7 +29,12 @@
         },
         "createdAt": { "type": "string", "format": "datetime" },
         "leaseToken": { "type": "string" },
-        "recipientDid": { "type": "string", "format": "did" }
+        "recipientDid": { "type": "string", "format": "did" },
+        "suspensionDurationHours": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Original duration of an account suspension, when available."
+        }
       }
     },
     "main": {
